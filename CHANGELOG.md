@@ -2,6 +2,10 @@
 
 All notable changes to the Fin3000 AI plugin packages are documented here.
 
+## [Unreleased]
+
+- Die Beleg- und Rechnungsskills unterstützen den Versand ausgegebener Belege und gespeicherter Dateien.
+
 ## [1.2.5] - 2026-11-24
 
 ### Changed
