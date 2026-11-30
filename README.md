@@ -10,8 +10,9 @@ Kontobewegungen zu, schlägt die Kontierung nach SKR03 oder SKR04 vor und
 bucht in den Bereichen, die du freigegeben hast. Offene Posten, überfällige
 Kunden, BWA und UStVA-Status hast du mit einer Frage im Blick,
 Rechnungsentwürfe entstehen in Sekunden. Du legst fest, welche Bereiche
-Claude ändern darf, und kannst jederzeit zuerst eine Vorschau verlangen;
-Zahlungen, Rechnungsversand und Steuerübermittlung bleiben bei dir. Mehrere Firmen bleiben sauber
+Claude ändern darf, und kannst jederzeit zuerst eine Vorschau verlangen. Mit der
+Versandfreigabe kannst du ausgegebene Verkaufsbelege und Dateien an eine
+Empfängeradresse schicken. Zahlungen und Steuerübermittlung bleiben bei dir. Mehrere Firmen bleiben sauber
 getrennt, und der DATEV-Export für deine Steuerkanzlei ist eingebaut.
 
 ## Schnellstart

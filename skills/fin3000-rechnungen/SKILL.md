@@ -1,14 +1,17 @@
 ---
 name: fin3000-rechnungen
-description: Schreibe Rechnungen mit Fin3000 – Rechnungsentwurf für bestehende oder neue Kunden vorbereiten (auch mit Differenzbesteuerung nach § 25a), offene und überfällige Kundenrechnungen prüfen; nutze den Skill bei „Schreib eine Rechnung an …“, „Welche Rechnungen sind offen?“ und Fragen zu Zahlungseingängen, nicht für Versand, Finalisierung oder Mahnungen.
+description: Schreibe Rechnungen mit Fin3000 – Rechnungsentwurf für bestehende oder neue Kunden vorbereiten (auch mit Differenzbesteuerung nach § 25a), offene und überfällige Kundenrechnungen prüfen; nutze den Skill bei „Schreib eine Rechnung an …“, „Welche Rechnungen sind offen?“ sowie zum Versand bereits ausgegebener Verkaufsbelege.
 ---
 
 # Rechnung schreiben
 
 Schreibe Rechnungsentwürfe mit dem sicheren Vorschau- und Bestätigungsablauf
 oder prüfe bestehende Rechnungen. Kunden ohne Rechnung pflegt
-`fin3000-kunden`; Angebote, Finalisierung und Versand erfolgen in der
-Fin3000-App.
+`fin3000-kunden`. Entwürfe werden in der Fin3000-App finalisiert.
+
+## Ausgegebenen Beleg versenden
+
+Suche die Belegnummer mit `search_sales_documents`. Verwende die gewählte ID als `target.kind=sales_document` in `send_document`. Ohne abweichende Zieladresse greift die primäre Kundenadresse. Bei mehreren Treffern kläre den Beleg. Zeige eine angeforderte Vorschau samt Empfänger und Anlagen. Verwende für Bestätigung und Statusabfrage dieselbe Request-ID und dieselben fachlichen Argumente. Melde bei `accepted` die Annahme durch den Mailserver, bei `outcome_unknown` den ungeklärten Ausgang und den Protokolllink.
 
 Bei einem ausdrücklichen Auftrag zum Erledigen oder Korrigieren verwende
 `fin3000-buchhaltung-vervollstaendigen`. Dessen Revision 1 prüft vorhandene
