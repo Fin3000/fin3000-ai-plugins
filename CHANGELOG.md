@@ -4,6 +4,8 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+- Der Buchhaltungsassistent findet privat markierte Umsätze und kann sie auf ausdrücklichen Auftrag wieder als betrieblich kennzeichnen.
+
 - Der Beleg-Skill unterstützt das Löschen einer eindeutig ausgewählten Eingangsrechnung per MCP.
 
 - Die Beleg- und Rechnungsskills unterstützen den Versand ausgegebener Belege und gespeicherter Dateien.
