@@ -24,6 +24,7 @@ keine Vollständigkeit aus einer einzelnen Suchseite ableiten.
    für jede Business Unit getrennt auf.
 3. Wähle nur die zum Auftrag passenden Werkzeuge:
    - `get_financial_report` für BWA, Einnahmen, Ausgaben und Ergebnis;
+   - `get_report` für die 15 Buchhaltungsberichte und den Umsatzbericht unter Verkauf (`sales_revenue`). Firma, Zeitraum und Berichtsart mit der Antwort nennen. Detailtabellen über ihren zurückgegebenen Schlüssel nachladen. Über `view=choices` Kassen, Produkte, Kostenstellen und Geschäftsjahre finden. Bei mehreren passenden Objekten die Auswahl klären.
    - `list_open_items` für offene Forderungen oder Verbindlichkeiten;
    - `search_sales_documents` und danach bei Bedarf `get_sales_document` für
      Ausgangsbelege;
