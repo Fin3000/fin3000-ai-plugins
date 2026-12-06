@@ -4,6 +4,14 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-06
+
+### Added
+
+- Der Vervollständigungs-Skill bestätigt auf ausdrücklichen Auftrag den Prüfstatus gebuchter Journalzeilen (`confirm_journal_entries`), ohne Konten oder Beträge zu ändern.
+
+- Der Beleg-Skill zeigt die Verknüpfungen eines Datensatzes und legt Verknüpfungen auf Wunsch an oder löst sie (`manage_record_link`).
+
 - Der Buchhaltungs-Skill verwendet die Ergebnisse des gewählten Buchhaltungs- oder Verkaufsberichts und kann die zugehörigen Detailzeilen erklären.
 
 - Der Buchhaltungsassistent findet privat markierte Umsätze und kann sie auf ausdrücklichen Auftrag wieder als betrieblich kennzeichnen.

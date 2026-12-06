@@ -41,8 +41,9 @@ keine Vollständigkeit aus einer einzelnen Suchseite ableiten.
      keine Buchungsfreigabe;
    - `list_fixed_assets` für Anlagen, AfA-Einstellungen und gespeicherte
      Anlagenbefunde einer Firma (allen Cursorn folgen);
-   - `list_record_attachments` für Anhänge oder interne Kommentare eines
-     Kunden, einer Transaktion, Rechnung, Datei oder Firma;
+   - `list_record_attachments` für Anhänge, interne Kommentare oder
+     Verknüpfungen (`item_kind=links`) eines Kunden, einer Transaktion,
+     Rechnung, Datei oder Firma;
    - `get_vat_return_status` nur für den vorhandenen UStVA-/ELSTER-Status.
 4. Übernimm Zeitraum, Währung, Scope und vorläufigen Status aus den Ergebnissen.
    Ein fehlender `year_to_date`-Block ist unbekannt und niemals als null zu

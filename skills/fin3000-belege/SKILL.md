@@ -105,6 +105,14 @@ der Nutzer ausdrücklich darum bittet, und nenne vorher Datei und Firma.
   Aufruf eine Vorschau, sie zeigen, Bestätigung einholen und identisch mit
   `confirmation_token` wiederholen. Danach mit `list_record_attachments`
   (`item_kind=comments`) nachlesen.
+- `list_record_attachments` mit `item_kind=links` zeigt die Verknüpfungen eines
+  Datensatzes: verknüpfte Datensätze, Buchhaltungsnachweise und externe
+  Webseiten.
+- `manage_record_link` legt eine Verknüpfung an oder löst sie, nur auf
+  ausdrücklichen Wunsch: Vorschau zeigen, Bestätigung einholen, identisch mit
+  `confirmation_token` wiederholen, danach mit `list_record_attachments`
+  (`item_kind=links`) nachlesen. Für Beleg und Bankzahlung stattdessen
+  `link_document_to_transaction` bzw. `unlink_document_from_transaction`.
 - Belege hochladen oder einer Zahlung zuordnen geht nur über die Wege oben.
 
 ## Grenzen

@@ -289,6 +289,22 @@ Widerruf stoppt noch offene gedeckte Aktionen, macht Gebuchtes nicht rückgängi
 und entfernt keinen gespeicherten Kundenstandard; er ist endgültig. Vorschau,
 einmal bestätigen, gleiche Parameter mit `confirmation_token`.
 
+## Journalprüfung bestätigen
+
+- `confirm_journal_entries` bestätigt den Prüfstatus bereits gebuchter, noch
+  offener Journalzeilen genau einer Firma: entweder 1–200 genaue `entry_ids`
+  oder ein Zeitraum `date_from`/`date_to`. Kandidaten vorher mit
+  `search_journal_entries` lesen. Liegen im Zeitraum mehr als 200 offene Zeilen,
+  lehnt Fin3000 ab; dann den Zeitraum verkleinern, nie still kürzen.
+- Die Bestätigung ändert nur die Prüfmarkierung, keine Konten, Beträge,
+  Buchungen, DATEV-Freigaben oder Steuerzahlungen. Sie funktioniert auch, wenn
+  die Journalprüfung in den Unternehmenseinstellungen nicht verpflichtend ist.
+- Nur auf ausdrücklichen Auftrag. Manuell: Vorschau mit IDs, Konten, Beträgen,
+  Daten und Quellen vollständig zeigen, ausdrückliches Ja, identische Angaben mit
+  `confirmation_token`. Im Verbindungsmodus eine stabile `request_id` (UUID)
+  mitgeben und bei Antwortverlust unverändert wiederholen. Geänderte oder
+  gesperrte Zeilen lassen die ganze Auswahl scheitern; dann neu lesen.
+
 ## Anlagen und AfA
 
 - `list_fixed_assets` mit `business_unit_id` liest Anlagen und gespeicherte
