@@ -4,6 +4,12 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-10
+
+### Added
+
+- Der Vervollständigungs-Skill startet für „Mach meine Buchhaltung“ den Serverlauf (`complete_bookkeeping`) und beantwortet dessen Entscheidungsblätter (`submit_bookkeeping_decisions`), bis der Lauf abgeschlossen ist (Fin3000 v0.60.0).
+
 ## [1.3.0] - 2026-12-06
 
 ### Added
