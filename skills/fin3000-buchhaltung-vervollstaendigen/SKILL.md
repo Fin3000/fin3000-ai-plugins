@@ -39,6 +39,35 @@ Eine Bedienungsanleitung ersetzt keine verfügbare Agentenaktion.
    (siehe `fin3000-einstieg`). Sie ist nur Notiz, keine Freigabe; maßgeblich
    bleiben der aktuelle Fin3000-Stand und die Original-IDs.
 
+## Gesamtlauf „Mach meine Buchhaltung“
+
+Bittet der Nutzer ohne Einschränkung darum, die Buchhaltung eines Zeitraums
+zu erledigen („Mach meine Buchhaltung für November“), starte den Serverlauf
+statt einzelner Buchungen:
+
+1. `complete_bookkeeping` mit `period_start`, `period_end` und einer neuen
+   `request_id` aufrufen; die einzige Firma wird automatisch gewählt, bei
+   mehreren `business_unit_id` aus `get_context` übergeben. Der Server bucht
+   jeden offenen betrieblichen Bankumsatz, den er sicher zuordnen kann. Ein
+   Aufruf wartet bis zu 40 Sekunden.
+2. Immer genau der `next_action` der Quittung folgen. Läuft der Lauf weiter,
+   mit `job_id` allein erneut lesen.
+3. Ein Entscheidungsblatt mit `submit_bookkeeping_decisions` beantworten
+   (`job_id`, `sheet_id`, `sheet_digest`, neue `request_id`). Pro Zeile
+   `account_number` und Steuer (19, 7, 0, none; 13b nur bei Auslandszeilen)
+   aus Partner und Verwendungszweck schätzen; `open_reason` nur, wenn beides
+   wirklich unklar bleibt. Beträge rechnet der Server. Abgelehnte Zeilen
+   liefern einen Korrekturhinweis; nur diese erneut senden. `finalize=true`
+   lässt unbeantwortete Zeilen bewusst offen.
+4. Erst bei `terminal=true` berichten: gebuchte, offene und abgelehnte Zahl
+   aus den Zählern der Quittung. Die Buchungen sind unbestätigte Vorschläge;
+   geschätzte Buchungen ohne Beleg so benennen und den Filter „Geschätzt
+   (bitte prüfen)“ in der App erwähnen.
+
+Bei Antwortverlust oder `busy` dieselbe `request_id` wiederverwenden und den
+Lauf über `job_id` lesen, nie einen zweiten Lauf starten. Für gezielte
+Einzelkorrekturen gelten die folgenden Abschnitte.
+
 ## Belege beschaffen
 
 - Paginiere `list_bookkeeping_sources` getrennt für `portal` und
