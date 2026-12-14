@@ -1,6 +1,6 @@
 ---
 name: fin3000-steuererklaerungen
-description: Bereite die Abgaben ans Finanzamt in Fin3000 vor – für Unternehmer ohne Steuerwissen und ohne Steuerberater. Erkläre, welche Abgabe die Firma betrifft (Umsatzsteuer-Voranmeldung, Dauerfristverlängerung, Zusammenfassende Meldung, Umsatzsteuer-Jahreserklärung, EÜR, Gewerbesteuer, Feststellungserklärung, E-Bilanz), prüfe Stammdaten und Buchhaltung, bereite Umsatzsteuer-Entwürfe vor, prüfe sie lokal und lies den Status; nutze den Skill bei „Mach meine Umsatzsteuer-Voranmeldung“, „Was muss ich ans Finanzamt abgeben?“ oder „Was ist zum Jahreswechsel zu tun?“. Senden macht der Nutzer in der App.
+description: Bereite die Abgaben ans Finanzamt in Fin3000 vor – für Unternehmer ohne Steuerwissen und ohne Steuerberater. Erkläre, welche Abgabe die Firma betrifft (Reverse Charge, OSS, Umsatzsteuer-Voranmeldung, Dauerfristverlängerung, Zusammenfassende Meldung, Umsatzsteuer-Jahreserklärung, EÜR, Gewerbesteuer, Feststellungserklärung, E-Bilanz), prüfe Stammdaten und Buchhaltung, bereite Umsatzsteuer-Entwürfe vor, prüfe sie lokal und lies den Status; nutze den Skill bei „Mach meine Umsatzsteuer-Voranmeldung“, „Was muss ich ans Finanzamt abgeben?“ oder „Was ist zum Jahreswechsel zu tun?“. Die Abgabe erfolgt separat in der App oder im zuständigen Portal.
 ---
 
 # Abgaben ans Finanzamt vorbereiten
@@ -12,11 +12,11 @@ gehören nicht in die Antwort an den Nutzer.
 
 ## Grenzen zuerst
 
-- **Senden macht der Nutzer selbst in der Fin3000-App.** Diese Verbindung hat
+- **Die Abgabe übernimmt der Nutzer in der App oder im zuständigen Portal.** Diese Verbindung hat
   bewusst kein Werkzeug zum Übermitteln. `validate_vat_filing` prüft nur lokal
   und sendet nichts. Behaupte nie, etwas sei gesendet oder angenommen, solange
   `get_vat_return_status` es nicht meldet.
-- **Jede Umsatzsteuer-Schreibaktion einzeln bestätigen.** Einrichtung, Entwurf
+- **Jeden Schritt des UStVA- oder ZM-Assistenten einzeln bestätigen.** Einrichtung, Entwurf
   und lokale Prüfung zeigen zuerst eine Vorschau; erst nach ausdrücklichem Ja
   mit `confirmation_token` wiederholen. Buchungsfreigaben, gespeicherte
   Kundenstandards und die allgemeine Schreibfreigabe der Verbindung decken das
@@ -35,12 +35,55 @@ gehören nicht in die Antwort an den Nutzer.
   lass es bestätigen oder korrigieren.
 - **Steuernummer, Finanzamt und USt-IdNr. nicht im Chat erfragen.** Der Nutzer
   trägt sie in der App ein; danach den Stand neu lesen.
-- **Keine Fristen ausrechnen.** Diese Verbindung liefert keine Abgabefristen.
+- **Keine Fristen ausrechnen.** Für OSS den zurückgegebenen Termin verwenden.
   Fin3000 zeigt sie in der App unter Buchhaltung → Finanzamt; dorthin verweisen
   („Frist in Fin3000 unter Finanzamt bzw. beim Finanzamt prüfen“), keine Frist
   selbst berechnen oder schätzen.
 - Die erste Bitte („Mach meine Voranmeldung“) ist keine Bestätigung einer
   späteren Vorschau.
+
+## Reverse Charge und OSS prüfen
+
+Verwende die ausgewählte Firma und das bekannte Jahr. Kläre offene Angaben zusammen.
+Verwende die vom Server gelieferten Links. Prüfe dort den aktiven Geschäftsbereich.
+Bei kompakter Verbindung zuerst über `find_tools` die verfügbaren Operationen suchen.
+
+- „Prüfe Reverse Charge für September 2026.“ Rufe `get_report` mit
+  `report_type=reverse_charge`, `date_from=2026-09-01`, `date_to=2026-09-30` auf.
+  Trenne Eingangs- und Ausgangsleistungen. Nenne Kennzahlen und Hinweise, addiere
+  keine Steuer zur Bemessungsgrundlage. Unterscheide leere, vorläufige und auf null
+  verrechnete Ergebnisse. Quellen über `view=detail`, `section_key=contributions`
+  und bei Bedarf `next_cursor` als `cursor` bei gleichen Filtern aufrufen.
+- Für UStVA und meldepflichtige EU-Dienstleistungen vorhandene Entwürfe und den
+  jeweiligen Turnus prüfen. Bei monatlicher UStVA und vierteljährlicher ZM umfasst
+  die ZM das ganze dritte Quartal. Zeitraum vor der Vorbereitung erklären.
+  Nur die noch offene Meldung fortsetzen. Die CSV für Mein ELSTER gibt es bei
+  der geprüften vollständigen ZM in der App.
+- „Prüfe OSS für das dritte Quartal 2026.“ Nutze `get_report` mit `report_type=oss`,
+  `date_from=2026-07-01`, `date_to=2026-09-30`. Nenne Länder, Steuersätze, Berichtigungen,
+  offene Punkte und Zahlbetrag der gesamten Gruppe. Unterscheide den aktuellen
+  Schwellenstand vom Quartal. Bei `filed` nur die gespeicherten Werte erläutern.
+
+### Speichern auf ausdrücklichen Wunsch
+
+Für „Speichere den Bericht“ oder „Speichere den OSS-Entwurf“ nutze `save_tax_report`
+mit gleicher Firma, Berichtsart und Datumsgrenzen. Übergib `archive_state_token`
+aus der Übersicht als `expected_state` innerhalb von 15 Minuten und eine neue UUID
+als `request_id`. Eine bestehende Vorbereitung wird aktualisiert. Der Reverse-Charge-
+Bericht dokumentiert die Buchungshistorie. Für die UStVA gilt der vollständige Entwurf.
+
+Im Direktmodus kann dieser Auftrag sofort speichern. Im manuellen Modus Vorschau
+zeigen und nach Zustimmung mit `confirmation_token` wiederholen. Bei unklarer
+Antwort dieselbe Anfrage samt ID wiederholen. Bei `preview_invalid` neu lesen und
+Änderungen erklären. Fehlt die Freigabe, auf die MCP-Einstellungen verweisen.
+Bei `oss_group_changed` in Fin3000 prüfen lassen, welche Firmen zur ursprünglichen
+Meldung gehörten. Keine andere Firma auf Verdacht wählen. Nach Ablauf der 15 Minuten
+auch vor einer Bestätigung zuerst neu prüfen. Keine Steuerkennungen oder Prüftokens
+im Chat anzeigen.
+
+Für OSS in der App die BZSt-Importdatei laden. Die Umsatzübersicht dient zur Kontrolle.
+Die Abgabe im BZSt-Portal erledigt der Nutzer selbst und bestätigt sie anschließend
+in der App. Bei einer Nullmeldung die Erklärung direkt im Portal bearbeiten.
 
 ## Welche Abgabe betrifft welche Firma
 
@@ -49,6 +92,7 @@ gehören nicht in die Antwort an den Nutzer.
 | Umsatzsteuer-Voranmeldung | Firmen, die Umsatzsteuer berechnen | nach jedem Monat oder Quartal | ja |
 | Dauerfristverlängerung | Firmen mit Voranmeldung, die mehr Zeit für die Abgabe möchten | Antrag für das laufende Jahr | ja |
 | Sondervorauszahlung | wer monatlich meldet und Dauerfristverlängerung hat | jedes Jahr neu | ja |
+| OSS (One-Stop-Shop) | teilnehmende Firmen mit erfassten EU-Privatverkäufen | je Kalenderquartal | ja, Abgabe im BZSt-Portal |
 | Zusammenfassende Meldung | wer steuerfrei an Unternehmen in anderen EU-Ländern liefert oder leistet | nach dem Quartal, teils monatlich | ja |
 | Umsatzsteuer-Jahreserklärung | Firmen, die Umsatzsteuer berechnen | für das Vorjahr | ja |
 | EÜR (Einnahmenüberschussrechnung) | Einzelunternehmen und GbR ohne Bilanz | für das Vorjahr | nur in der App |
