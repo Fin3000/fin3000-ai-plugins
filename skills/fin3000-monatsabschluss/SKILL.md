@@ -1,6 +1,6 @@
 ---
 name: fin3000-monatsabschluss
-description: Bereite den Monatsabschluss in Fin3000 vor (nur prüfen) - mit der nativen Buchhaltungsprüfung, offenen Posten, UStVA-Status und vorläufiger BWA für eine Firma und einen Monat; nutze den Skill für eine Abschluss-Checkliste, nicht zum Erledigen, Festschreiben oder Übermitteln. Zum Erledigen dient fin3000-buchhaltung-vervollstaendigen.
+description: "Prüfe in Fin3000, ob ein Monat vollständig gebucht ist. Zeige fehlende Belege, offene Posten, Periodenstatus, UStVA-Stand und vorläufige BWA als Checkliste. Nur lesen. Für die Erledigung nutze fin3000-buchhaltung-vervollstaendigen."
 ---
 
 # Fin3000 Monatsabschluss vorbereiten (nur prüfen)
@@ -9,20 +9,28 @@ Erstelle eine lesende, nachvollziehbare Checkliste zur Vorbereitung eines
 Monatsabschlusses. Der Skill schließt keine Periode und nimmt keine
 Steuerübermittlung vor.
 
-Bei einem ausdrücklichen Auftrag zum Erledigen oder Korrigieren verwende
-`fin3000-buchhaltung-vervollstaendigen`. Dessen Revision 1 prüft vorhandene
-Rechnungen und veröffentlichte Dateien vor neuen Uploads. Ein Ownerpostfach ohne
-feste Firmenbindung ist nicht automatisch unkonfiguriert. Fehlende Revision oder
-Werkzeuge im Host als Abdeckungsgrenze nennen; keine Parameter erfinden und
-keine Vollständigkeit aus einer einzelnen Suchseite ableiten.
+## Was bedeutet „fertig“?
+
+- „Ist der März vollständig?“ verlangt die Prüfung unten. „Ist der März
+  schon geschlossen?“ verlangt den vorhandenen Periodenstatus. Für Letzteres
+  das Geschäftsjahr über `get_report(report_type=period_closing, view=choices, lookup=fiscal_year)`
+  ermitteln. Dann `report_type=period_closing` mit `fiscal_year_id` und
+  passender `period_number` lesen. Bei abweichendem Geschäftsjahr die
+  Periode anhand der tatsächlichen Daten zuordnen.
+- „Mach die Buchhaltung für März“ ist ein Ausführungsauftrag für
+  `fin3000-buchhaltung-vervollstaendigen`. Eine Prüfung startet weder diesen
+  Lauf noch einen Kontoabruf oder die Festschreibung.
 
 ## Vorgehen
 
 1. Rufe `get_context` auf. Ermittle den gewünschten Monat und, soweit für das
    jeweilige Werkzeug unterstützt, die Business Unit. Frage nach, wenn Monat
    oder Firma mehrdeutig ist.
-2. Verwende für alle Aufrufe denselben vollständigen ISO-Zeitraum vom ersten
-   bis zum letzten Kalendertag des Monats.
+2. Verwende für Monatswerte den ersten bis letzten Kalendertag. Weise
+   offene Posten als aktuellen Bestand aus. `as_of` im OPOS-Bericht
+   beeinflusst Überfälligkeit und Skonto. Später bezahlte Rechnungen
+   fehlen darin. Für einen damaligen Saldo einen zum Monatsende gesicherten
+   Bericht heranziehen, falls vorhanden.
 3. Prüfe nur die für den Auftrag verfügbaren Bereiche:
    - `get_bookkeeping_status` und danach `check_bookkeeping` für dieselbe Firma
      und denselben Zeitraum. Das ist die native Prüfung derselben Befunde, die
@@ -33,9 +41,14 @@ keine Vollständigkeit aus einer einzelnen Suchseite ableiten.
      `search_journal_entries` nur, um einzelne Befunde zu belegen;
    - `list_open_items` für offene Forderungen und, ohne falschen BU-Bezug,
      Verbindlichkeiten;
-   - `get_vat_return_status` für den vorhandenen UStVA-/ELSTER-Status;
+   - `get_vat_return_status` für den vorhandenen kontoweiten UStVA-Status.
+     Bei Quartalsmeldungen den tatsächlichen Meldezeitraum nennen. Eine
+     fehlende Monatsmeldung allein beweist keine Lücke. Für die Frage nach
+     einem laufenden UStVA-Auftrag `get_ustva_completion_status` mit
+     `job_id` lesen. Ein laufender Auftrag ist keine Abgabe.
    - `get_financial_report` für die vorläufige BWA der eindeutig gewählten
-     Business Unit.
+     Business Unit. Für den Vergleich mit dem Vorjahr die BWA mit
+     `report_type=bwa_comparison` wie in `fin3000-finanzberichte` lesen.
 4. Folge Cursorn nur so weit, wie es für eine vollständige Aussage nötig ist.
    Wenn die Ergebnismenge nicht vollständig gelesen wurde, nenne die
    verbleibende Pagination statt Vollständigkeit zu behaupten.
@@ -43,7 +56,9 @@ keine Vollständigkeit aus einer einzelnen Suchseite ableiten.
    `Nicht beurteilbar` aus. Nenne je Punkt Datenzeitraum, angewandten Scope,
    Anzahl oder relevante Beträge sowie die gelieferten Fin3000-Links.
 6. Schließe mit einer priorisierten Liste offener Arbeiten und kennzeichne die
-   BWA als vorläufig.
+   BWA als vorläufig. Beispielsweise können alle Zahlungen zugeordnet sein,
+   obwohl ein Lieferantenbeleg fehlt. Nenne in diesem Fall den betroffenen
+   Umsatz mit Betrag, Datum und Link und halte die Belegprüfung offen.
 
 ## Grenzen
 

@@ -38,19 +38,34 @@ Anmeldung; erscheint sie nicht, `/mcp` → `fin3000` → Authenticate.
 **Erste Frage:** „Welche Kundenrechnungen sind überfällig?“ Claude antwortet
 mit Kunde, Betrag, Fälligkeit und einem Link in deine Fin3000-Daten.
 
-## Die neun Skills
+## Die zwölf Skills
 
-| Skill | Wofür | Schreibt? |
-|---|---|---|
-| `fin3000-einstieg` | Einstieg: Firmen, Möglichkeiten, Vorschau und Bestätigung erklären | nein |
-| `fin3000-buchhaltung` | BWA, Einnahmen, Ausgaben, offene Posten verstehen | nein |
-| `fin3000-monatsabschluss` | Monatsabschluss vorbereiten (nur prüfen) | nein |
-| `fin3000-rechnungen` | Rechnung schreiben (auch §25a), offene Rechnungen prüfen | ja, nach deiner Bestätigung |
-| `fin3000-kunden` | Kunden und Lieferanten suchen, anlegen, ändern | ja, nach deiner Bestätigung |
-| `fin3000-belege` | Belege hochladen, Eingangsrechnungen prüfen, Beleg einer Zahlung zuordnen | ja, nach deiner Bestätigung |
-| `fin3000-firma-einrichten` | Firmendaten, Rechnungslayout mit Muster, Belegpostfach | ja, nach deiner Bestätigung (nur Kontoinhaber) |
-| `fin3000-buchhaltung-vervollstaendigen` | „Erledige meine Buchhaltung“: Belege, Kontierung, Buchungen, Korrekturen und Stornos, private Umsätze, Anlagen, offene Aufgaben | ja, mit gespeicherten oder einmal bestätigten Freigaben |
-| `fin3000-steuererklaerungen` | Abgaben ans Finanzamt: welche Abgabe passt, Umsatzsteuer vorbereiten und lokal prüfen, Jahreswechsel; senden machst du in der App | Entwürfe ja, nach deiner Bestätigung (nur Kontoinhaber) |
+| Skill | Beispielauftrag |
+|---|---|
+| `fin3000-einstieg` | „Was darfst du hier ändern? Zeig mir den Link zu meinen offenen Rechnungen.“ |
+| `fin3000-firma-einrichten` | „Gestalte eine englische Angebotsmail mit Logo. Wie lege ich sie als Vorlage an?“ |
+| `fin3000-kunden` | „Zeige mir die hinterlegte Adresse und das Zahlungsziel dieses Kunden.“ |
+| `fin3000-rechnungen` | „Mach aus dem Angebot eine Auftragsbestätigung und zeig sie mir zuerst.“ |
+| `fin3000-belege` | „Welche Rechnung gehört zu dieser Abbuchung?“ |
+| `fin3000-buchhaltung` | „Vergleiche den Verkaufsumsatz mit der BWA.“ |
+| `fin3000-finanzberichte` | „Wie hat sich das Betriebsergebnis im September gegenüber dem Vorjahr verändert?“ |
+| `fin3000-verkaufsberichte` | „Welche Kunden haben im letzten Quartal am meisten zum Umsatz beigetragen?“ |
+| `fin3000-integrationen` | „Wie erfährt mein CRM von Teilzahlungen und wie rufe ich die Rechnung per REST ab?“ |
+| `fin3000-monatsabschluss` | „Was fehlt zum Monatsende? Bitte nur prüfen.“ |
+| `fin3000-buchhaltung-vervollstaendigen` | „Erledige die Buchhaltung für November und zeige mir die offenen Punkte.“ |
+| `fin3000-steuererklaerungen` | „Prüfe Reverse Charge und OSS.“ Oder „Mach die UStVA für September fertig.“ |
+
+**Freigabe und Versand.** Fragen nach Zahlen und die Monatsprüfung bleiben
+lesend. Freigegebene Aktionen können im Direktmodus sofort speichern oder
+versenden. Bitte vor der Aktion um eine Vorschau, wenn du erst prüfen möchtest.
+Ein Entwurf wird in der App finalisiert. Für den Versand eines ausgegebenen
+Belegs brauchst du einen eigenen Auftrag und die Versandfreigabe. Die
+Steuermeldung übermittelst du selbst in der App oder im zuständigen Portal.
+
+**E-Mail-Layout.** Lass dir Betreff und HTML entwerfen. Öffne in der App
+[E-Mail-Vorlagen](https://app.fin3000.com/company-settings/email-templates),
+wähle Firma, Belegart und Sprache, füge den Inhalt im HTML-Tab ein und prüfe
+die Vorschau. Die Testmail geht an dich. Speichere die Vorlage in der App.
 
 ## Aktualisieren
 
@@ -82,7 +97,7 @@ Trenne die Verbindung zusätzlich in Fin3000 unter Sicherheit
 
 ## For maintainers
 
-This repository is the Fin3000 plugin for Claude Code. Its nine skills are
+This repository is the Fin3000 plugin for Claude Code. Its twelve skills are
 host-neutral and connect to the OAuth-protected remote MCP endpoint
 `https://api.fin3000.com/mcp`. The production MCP server lives in the Fin3000
 backend repository under `src/mcp_server`.

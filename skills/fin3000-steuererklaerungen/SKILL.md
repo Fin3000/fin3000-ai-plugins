@@ -1,6 +1,6 @@
 ---
 name: fin3000-steuererklaerungen
-description: Bereite die Abgaben ans Finanzamt in Fin3000 vor – für Unternehmer ohne Steuerwissen und ohne Steuerberater. Erkläre, welche Abgabe die Firma betrifft (Reverse Charge, OSS, Umsatzsteuer-Voranmeldung, Dauerfristverlängerung, Zusammenfassende Meldung, Umsatzsteuer-Jahreserklärung, EÜR, Gewerbesteuer, Feststellungserklärung, E-Bilanz), prüfe Stammdaten und Buchhaltung, bereite Umsatzsteuer-Entwürfe vor, prüfe sie lokal und lies den Status; nutze den Skill bei „Mach meine Umsatzsteuer-Voranmeldung“, „Was muss ich ans Finanzamt abgeben?“ oder „Was ist zum Jahreswechsel zu tun?“. Die Abgabe erfolgt separat in der App oder im zuständigen Portal.
+description: "Prüfe in Fin3000 Abgaben, Reverse Charge, OSS, ZM, UStVA-Status und Abgabereife. Führe eine ausdrücklich beauftragte UStVA-Vorbereitung aus, setze einen Lauf fort oder führe durch Jahreserklärungen und Jahreswechsel. Die Übermittlung bleibt beim Nutzer."
 ---
 
 # Abgaben ans Finanzamt vorbereiten
@@ -16,12 +16,13 @@ gehören nicht in die Antwort an den Nutzer.
   bewusst kein Werkzeug zum Übermitteln. `validate_vat_filing` prüft nur lokal
   und sendet nichts. Behaupte nie, etwas sei gesendet oder angenommen, solange
   `get_vat_return_status` es nicht meldet.
-- **Jeden Schritt des UStVA- oder ZM-Assistenten einzeln bestätigen.** Einrichtung, Entwurf
-  und lokale Prüfung zeigen zuerst eine Vorschau; erst nach ausdrücklichem Ja
-  mit `confirmation_token` wiederholen. Buchungsfreigaben, gespeicherte
-  Kundenstandards und die allgemeine Schreibfreigabe der Verbindung decken das
-  nicht. Bestätigungen, die die App beim Senden verlangt, gibt der Nutzer dort
-  selbst ab.
+- **Einzelschritte im Steuerassistenten.** `configure_vat_filing`,
+  `prepare_vat_filing` und `validate_vat_filing` verlangen jeweils ihre eigene
+  Vorschau und ein ausdrückliches Ja vor der Wiederholung mit
+  `confirmation_token`. Buchungsfreigaben ersetzen diese Bestätigung nicht.
+  Der Gesamtlauf `complete_ustva` und `save_tax_report` folgen dagegen dem
+  gewählten Verbindungsmodus.
+
 - **Keine Steuerberatung.** Erkläre, was Fin3000 zeigt und fragt. Ob eine Regel
   im Einzelfall gilt, entscheidet der Nutzer; bei Zweifel an das Finanzamt
   verweisen. Alle Werte sind vorläufig, bis der Nutzer sie geprüft hat.
@@ -41,6 +42,55 @@ gehören nicht in die Antwort an den Nutzer.
   selbst berechnen oder schätzen.
 - Die erste Bitte („Mach meine Voranmeldung“) ist keine Bestätigung einer
   späteren Vorschau.
+
+## Status, Prüfung oder UStVA-Gesamtlauf?
+
+- „Ist die Voranmeldung schon raus?“ Nur `get_vat_return_status` für den
+  gewünschten Zeitraum oder die vorhandene `filing_id` lesen. Der allgemeine
+  Status gilt kontoweit. „Wie weit ist der Lauf?“ fragt nach dem Jobstatus.
+- „Kann ich abgeben?“ bleibt lesend. Über `get_vat_filing_context` die
+  betroffenen Firmen und Teilzeiträume klären. Für eine gespeicherte Meldung
+  `get_vat_return_status` mit `filing_id` und `check_readiness=true` nutzen.
+  Die aktuellen Hindernisse erklären. Keinen Lauf, keine Buchung und keine
+  lokale Prüfung allein wegen dieser Frage starten.
+- „Mach die UStVA für September 2026 fertig“ ist ein Ausführungsauftrag.
+  Der Gesamtlauf kann Belege zuordnen, zulässige Buchungen und fehlende
+  Kreditorennummern ergänzen, den Entwurf speichern und lokal prüfen. Bei
+  einem engeren Auftrag wie „nur den Entwurf prüfen“ den entsprechenden
+  Einzelschritt wählen.
+
+### Gesamtlauf starten und fortsetzen
+
+1. `complete_ustva` für einen vollständigen Monat oder ein Quartal mit
+   `period_start`, `period_end` und stabiler `request_id` (UUID) verwenden.
+   Eine einzige Firma kann automatisch gewählt werden. Sonst die tatsächliche
+   `business_unit_id` oder für eine Meldegruppe `vat_filing_group_id` mit der
+   vollständigen Liste `business_unit_ids` aus dem aktuellen Kontext übergeben.
+   Bei Unklarheit Zeitraum oder Steuerpflichtigen klären.
+2. Im freigegebenen Direktmodus kann der Auftrag sofort starten. Für eine
+   gewünschte Vorschau `execution_mode=manual` setzen. Bei `preview_only`
+   die Auswirkungen zeigen, Ja abwarten und mit identischen Angaben, ID und
+   Token wiederholen.
+3. Bei `queued` und `running` nach `poll_after_seconds` den Auftrag mit
+   `get_ustva_completion_status(job_id=...)` lesen. Geht die Startantwort
+   verloren, die ursprüngliche `request_id` als `job_id` verwenden. Das gilt
+   auch für Meldegruppen. Die Suche nach einer Firma und beiden
+   Periodengrenzen liefert nur den jüngsten passenden Auftrag. Bei unklarer
+   Zuordnung den Status klären und keinen weiteren Lauf starten.
+4. Bei `needs_input` oder `blocked` die offenen Punkte aus `open_facts` und
+   `next_action` erklären. Für eine Belegfrage in `answers` die echte
+   `fact_id` mit genau einer belegten `source_document_id` oder nach
+   ausdrücklicher Auskunft `no_invoice=true` übergeben. Eine erfolglose
+   Suche beweist das Fehlen der Rechnung nicht.
+5. Verlangt das Ergebnis die Freigabe angenommener Vorsteuer, Anzahl und
+   Betrag zeigen. Erst nach ausdrücklicher Zustimmung genau diese Werte
+   als `acknowledged_proposal_input_vat` (`count` und `amount`) übernehmen.
+   Die Fortsetzung eines gestoppten Laufs verwendet `previous_job_id`,
+   dieselbe Firma bzw. Gruppe und Periode sowie eine **neue** `request_id`.
+   Eine unveränderte Wiederholung behält dagegen die bisherige ID.
+6. Bei `completed` tatsächliche Auswirkungen, Hinweise, `filing_status` und
+   Entwurfslink nennen. Die Übermittlung erfolgt gesondert in der App.
+   Keinen zweiten Entwurf oder Prüflauf als automatischen Folgeschritt anlegen.
 
 ## Reverse Charge und OSS prüfen
 
@@ -164,7 +214,7 @@ ausdrückliches Ja, dann identisch mit `confirmation_token`. Sollen Steuerangabe
 vorher geprüft werden, `execution_mode=manual` setzen. Das kann nur der
 Kontoinhaber mit Schreibzugriff. Danach `get_company_setup` neu lesen.
 
-## Umsatzsteuer vorbereiten: der Ablauf
+## UStVA oder ZM in einzelnen Schritten vorbereiten
 
 1. **Kontext und Firma.** `get_context`: Firmen, `allowed_tools`,
    `active_features` und `workflow_versions.vat_filing` (dieser Skill erwartet
@@ -278,8 +328,9 @@ Werkzeug in dieser Verbindung. Vorher mit Lese-Werkzeugen prüfen, ob das Jahr
 fertig ist:
 
 - `get_bookkeeping_status` und `check_bookkeeping` für das ganze Jahr,
-  `list_open_items` mit `as_of` zum Jahresende, `get_financial_report` für das
-  Jahr (vorläufig);
+  `get_financial_report` für das vorläufige Jahresergebnis. `list_open_items`
+  zeigt den aktuellen Bestand. Für den damaligen Stand einen zum Jahresende
+  gesicherten OPOS-Bericht heranziehen, falls vorhanden.
 - `get_vat_return_status` mit `year`, ob alle Voranmeldungen angenommen sind und
   ob es schon Entwürfe gibt (`procedure`: `euer`, `trade_tax`,
   `trade_tax_allocation`, `partnership`, `ebilanz`).

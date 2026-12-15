@@ -1,6 +1,6 @@
 ---
 name: fin3000-buchhaltung-vervollstaendigen
-description: Vervollständige die Buchhaltung einer ausdrücklich ausgewählten Firma und eines Zeitraums in Fin3000: verfügbare Belege beschaffen, Lieferantenkontierung ergänzen, Belege zuordnen, gedeckte Buchungen und Korrekturen ausführen, einzelne Buchungen korrigieren, stornieren, privat markieren oder neu anlegen, Anlagen pflegen, Ergebnisse prüfen und offene native Aufgaben pflegen. Für Ausführungsaufträge wie „Erledige meine Buchhaltung“ oder „Buche das um“, nicht für reine Finanzanalysen oder Steuerübermittlungen.
+description: "Erledige die Buchhaltung einer Firma mit dem Fin3000-Gesamtlauf oder bearbeite einzelne Buchungen, Zuordnungen, Korrekturen, Stornos, Privatmarkierungen, Anlagen und Aufgaben. Nutze diesen Skill für Ausführungsaufträge. Für eine Prüfung zum Monatsende nutze fin3000-monatsabschluss."
 ---
 
 # Buchhaltung vervollständigen
@@ -10,7 +10,54 @@ Belege, bestätigte Vorgaben, native Prüfergebnisse und gespeicherte Freigaben.
 Frage nur nach fehlenden Tatsachen oder noch nicht gedeckten Entscheidungen.
 Eine Bedienungsanleitung ersetzt keine verfügbare Agentenaktion.
 
-## Auftrag und Wiederaufnahme
+## Den Auftrag einordnen
+
+- „Mach meine Buchhaltung für November“ startet den Gesamtlauf unten.
+  Kläre vor dem Start, für welche Firma und welchen Zeitraum der Auftrag
+  gilt. Frage nach, wenn eine dieser Angaben fehlt oder mehrdeutig ist.
+- „Was fehlt im November?“ bleibt eine Prüfung mit
+  `fin3000-monatsabschluss`. Für „Mach meine UStVA fertig“ zu
+  `fin3000-steuererklaerungen` wechseln. Keinen zweiten Gesamtlauf starten.
+- „Nimm diese Buchung zurück“ betrifft einen ausgewählten Vorgang. Direkt
+  zur passenden Einzelaktion gehen. Eine vollständige Beleginventur wird
+  nur für den entsprechenden Auftrag oder eine Vollständigkeitsprüfung
+  gebraucht. Bei „Weiter mit dem Lauf“ zuerst die vorhandene `job_id` lesen.
+
+## Gesamtlauf „Mach meine Buchhaltung“
+
+1. `complete_bookkeeping` mit `period_start`, `period_end` und einer neuen
+   `request_id` (UUID) starten. Bei mehreren Firmen die gewählte
+   `business_unit_id` aus `get_context` ergänzen. Für eine einzige Firma ist
+   sie optional. Der Server verarbeitet offene betriebliche Bankumsätze.
+   Keine parallelen Einzelbuchungen für dieselben Umsätze auslösen.
+2. Start und Entscheidungsblatt können jeweils im Direktmodus schreiben.
+   Bei „erst zeigen“ `execution_mode=manual` setzen. Eine erhaltene Vorschau
+   zeigen und das Ja abwarten. Identisch mit gleicher ID und
+   `confirmation_token` wiederholen. Die Vorschau allein startet keine Arbeit.
+3. Der Quittung und `next_action` folgen. Bei `running` nur
+   `complete_bookkeeping(job_id=...)` aufrufen. Ein Aufruf wartet bis zu
+   40 Sekunden. Bei Antwortverlust oder `busy` mit derselben Identität
+   fortsetzen. Niemals für denselben Auftrag einen zweiten Lauf starten.
+4. Bei `needs_answers` die aktuellen Zeilen mit
+   `submit_bookkeeping_decisions` beantworten. `job_id`, `sheet_id`,
+   `sheet_digest` sowie `decisions` und eine eigene stabile `request_id`
+   verwenden. Je `row` genau eine Entscheidung treffen. Konto
+   (`account_number`) und `tax` aus Partner, Verwendungszweck, Belegsummen
+   und Kandidaten schätzen (`19`, `7`, `0`, `none`, `13b` nur bei passenden
+   Auslandszeilen). Fehlt die Grundlage, nur `open_reason` zur Zeile angeben.
+   Der Server rechnet die Beträge. Bei einer Teilannahme nur offene Zeilen
+   des aktuellen Blatts korrigieren. Geänderte Antworten erhalten eine neue
+   ID. `finalize=true` lässt unbeantwortete Zeilen offen.
+5. Als Abschluss erst bei `terminal=true` gebuchte, offene und abgelehnte
+   Vorgänge mit Gründen aus der Quittung nennen. Bei `blocked` Ursache und
+   Abhilfe nennen. Den gelieferten `review_url` verlinken. Schätzungen
+   bleiben unbestätigte Vorschläge. Der Filter „Geschätzt (bitte prüfen)“
+   führt zur Durchsicht. Ein Entscheidungsblatt setzt weder dauerhaft ein
+   Standardkonto noch markiert es einen Umsatz als privat. `terminal=true`
+   beendet den Lauf. Für eine Aussage zur Vollständigkeit den Prüfbericht
+   mit seinen Abdeckungsgrenzen auswerten.
+
+## Gezielte Bestandsaufnahme und Wiederaufnahme
 
 1. Lies zuerst `get_context`. Löse Firma und Zeitraum anhand vorhandener IDs
    auf. Mehrere Firmen bleiben getrennte Arbeitsgänge; fehlende Tatsachen nicht
@@ -38,35 +85,6 @@ Eine Bedienungsanleitung ersetzt keine verfügbare Agentenaktion.
 6. Soll die Arbeit in einem anderen Chat weitergehen, hilft eine Arbeitsmappe
    (siehe `fin3000-einstieg`). Sie ist nur Notiz, keine Freigabe; maßgeblich
    bleiben der aktuelle Fin3000-Stand und die Original-IDs.
-
-## Gesamtlauf „Mach meine Buchhaltung“
-
-Bittet der Nutzer ohne Einschränkung darum, die Buchhaltung eines Zeitraums
-zu erledigen („Mach meine Buchhaltung für November“), starte den Serverlauf
-statt einzelner Buchungen:
-
-1. `complete_bookkeeping` mit `period_start`, `period_end` und einer neuen
-   `request_id` aufrufen; die einzige Firma wird automatisch gewählt, bei
-   mehreren `business_unit_id` aus `get_context` übergeben. Der Server bucht
-   jeden offenen betrieblichen Bankumsatz, den er sicher zuordnen kann. Ein
-   Aufruf wartet bis zu 40 Sekunden.
-2. Immer genau der `next_action` der Quittung folgen. Läuft der Lauf weiter,
-   mit `job_id` allein erneut lesen.
-3. Ein Entscheidungsblatt mit `submit_bookkeeping_decisions` beantworten
-   (`job_id`, `sheet_id`, `sheet_digest`, neue `request_id`). Pro Zeile
-   `account_number` und Steuer (19, 7, 0, none; 13b nur bei Auslandszeilen)
-   aus Partner und Verwendungszweck schätzen; `open_reason` nur, wenn beides
-   wirklich unklar bleibt. Beträge rechnet der Server. Abgelehnte Zeilen
-   liefern einen Korrekturhinweis; nur diese erneut senden. `finalize=true`
-   lässt unbeantwortete Zeilen bewusst offen.
-4. Erst bei `terminal=true` berichten: gebuchte, offene und abgelehnte Zahl
-   aus den Zählern der Quittung. Die Buchungen sind unbestätigte Vorschläge;
-   geschätzte Buchungen ohne Beleg so benennen und den Filter „Geschätzt
-   (bitte prüfen)“ in der App erwähnen.
-
-Bei Antwortverlust oder `busy` dieselbe `request_id` wiederverwenden und den
-Lauf über `job_id` lesen, nie einen zweiten Lauf starten. Für gezielte
-Einzelkorrekturen gelten die folgenden Abschnitte.
 
 ## Belege beschaffen
 
@@ -127,6 +145,7 @@ Einzelkorrekturen gelten die folgenden Abschnitte.
    `suggest_account` nur bei beauftragter KI-Unterstützung und vollständig
    bekanntem Rechnungs-/BU-/Datums-Kontext auf.
 3. Einen neuen Clientstandard nur mit konkreter Vorschau über `update_client`
+   (`execution_mode=manual`)
    und einmaliger Nutzerbestätigung speichern. Vorher sagen, dass er künftige
    passende Buchungen, Rechnungsbestätigungen und Zahlungsabgleiche ohne
    erneute Rückfrage erlaubt, auch automatisch nach dem Bankabruf und über alle
@@ -135,7 +154,9 @@ Einzelkorrekturen gelten die folgenden Abschnitte.
    Empfehlung erhalten; nie als unabhängige manuelle Entscheidung ausgeben.
 4. Nutze `get_document_link_context`, dann bei eindeutiger eigener Evidenz
    `link_document_to_transaction` oder `unlink_document_from_transaction`.
-   Ihre autorisierten Modi unterstützen den laufenden Arbeitsauftrag.
+   Im Verbindungsmodus können sie mit stabiler `request_id` sofort wirken.
+   Für eine gewünschte Vorschau `execution_mode=manual` nutzen. Ihre
+   autorisierten Modi unterstützen den laufenden Arbeitsauftrag.
    Verknüpfung allein bucht weder Rechnung, Steuer noch Zahlung. Mehrdeutige
    Belege und M:N-/Teilzahlungen nicht durch eine erzwungene 1:1-Zuordnung lösen.
 5. Korrigiere nachgewiesene Quelldaten über `update_incoming_invoice`.
