@@ -71,8 +71,8 @@ Vorschau. Bei Antwortverlust denselben Auftrag mit gleicher ID wiederaufnehmen.
 
 Nach bestätigtem Erfolg Belegart, Firma, Entwurfsstatus und Link nennen.
 Im MCP-Ablauf zum Finalisieren in die App führen. Bei einer automatischen
-Shop-Anbindung erklärt `fin3000-integrationen` die separaten REST-Aufrufe
-für Finalisierung und Versand. Aus einem Entwurfsauftrag folgt kein Versandauftrag.
+Shop-Anbindung prüfe mit `fin3000-integrationen`, ob die REST-Aufrufe
+für Finalisierung und Versand bereits verfügbar und freigegeben sind. Aus einem Entwurfsauftrag folgt kein Versandauftrag.
 
 ## Ausgegebenen Beleg per E-Mail versenden
 

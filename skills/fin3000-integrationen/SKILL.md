@@ -1,6 +1,6 @@
 ---
 name: fin3000-integrationen
-description: "Erkläre die Fin3000 REST-API und Webhooks für CRM, Shop und eigene Programme. Hilf bei automatischer Rechnungsstellung mit eigener Nummer und E-Mail-Versand, API-Schlüsseln, OAuth, Ereignisauswahl, Teilzahlungen, Zustellprotokoll, Testereignissen und REST-Beispielen nach der öffentlichen OpenAPI-Spezifikation."
+description: "Erkläre die Fin3000 REST-API und Webhooks für CRM, Shop und eigene Programme. Prüfe die Verfügbarkeit automatischer Rechnungsstellung mit eigener Nummer und E-Mail-Versand. Hilf bei API-Schlüsseln, OAuth, Ereignisauswahl, Teilzahlungen, Zustellprotokoll, Testereignissen und REST-Beispielen nach der öffentlichen OpenAPI-Spezifikation."
 ---
 
 # REST-API und Webhooks verbinden
@@ -14,7 +14,16 @@ Alle REST-Pfade unten beziehen sich auf
 
 ## Eine Bestellung automatisch abrechnen
 
-Ein Programm kann eine reguläre Ausgangsrechnung in drei Schritten erstellen.
+Prüfe zuerst in der [öffentlichen OpenAPI-Beschreibung](https://api.fin3000.com/api/v1/integrations/schema/)
+die verfügbaren POST-Pfade und mit `GET connection/` die Freigaben der
+Verbindung. Die folgenden Schritte setzen den jeweiligen Serverstand voraus.
+Fehlt der Pfad für Finalisierung oder Versand, führe für diesen Schritt in
+die App. Versuche keinen Aufruf eines fehlenden Pfads. Fehlt nur die
+Freigabe, erkläre, welcher Schritt sie benötigt. Stelle vor dem Anlegen des
+Entwurfs sicher, dass der gewünschte Ablauf möglich ist.
+
+Sind alle drei Schritte verfügbar, kann das Programm eine reguläre
+Ausgangsrechnung vom Entwurf bis zum Versand verarbeiten.
 Der Kontoinhaber wählt beim API-Schlüssel die benötigten Schreibrechte für
 Verkaufsbelege (`sales_documents`), Finalisierung (`invoice_finalize`) und
 Versand (`invoice_send`). Bei OAuth braucht der Entwurf beide Schreibbereiche

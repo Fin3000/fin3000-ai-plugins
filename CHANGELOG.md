@@ -4,7 +4,7 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
-- Drei neue Skills erklären Finanzberichte mit Vorjahresvergleich, Verkaufsanalysen und die Anbindung über REST-API und Webhooks. Die neun bisherigen Skills zeigen, wie man E-Mail-Vorlagen gestaltet, Verkaufsbelege aus vorhandenen Dokumenten erstellt und zwischen Prüfung, Vorschau und Ausführung unterscheidet. Die UStVA-Anleitung erklärt den Gesamtlauf und seine Fortsetzung.
+- Drei neue Skills erklären Finanzberichte mit Vorjahresvergleich, Verkaufsanalysen und die Anbindung über REST-API und Webhooks. Die neun bisherigen Skills zeigen, wie man E-Mail-Vorlagen gestaltet, Verkaufsbelege aus vorhandenen Dokumenten erstellt und zwischen Prüfung, Vorschau und Ausführung unterscheidet. Die UStVA-Anleitung erklärt den Gesamtlauf und seine Fortsetzung. Vor der automatischen Abrechnung einer Bestellung prüft der Integrations-Skill die verfügbaren REST-Aufrufe und Freigaben.
 
 - Der Steuer-Skill erklärt Reverse Charge, UStVA und ZM sowie die OSS-Quartalsprüfung. Er trennt Lesen, ausdrückliches Speichern und Abgabe.
 
