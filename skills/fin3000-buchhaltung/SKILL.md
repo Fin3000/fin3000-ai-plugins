@@ -1,6 +1,6 @@
 ---
 name: fin3000-buchhaltung
-description: Analysiere die Buchhaltung von Selbstständigen, Freelancern, GbR, UG und GmbH in Fin3000, insbesondere BWA, Einnahmen, Ausgaben, Gewinn und offene Posten; nutze den Skill für Finanzüberblicke und Vergleiche, nicht für Monatsabschluss-Checklisten oder das Erstellen von Rechnungen.
+description: "Beantworte kurze Fragen zu Buchungen, Gewinn, offenen Rechnungen, Konten und Bankbewegungen in Fin3000. Verfolge Beträge bis zum Beleg und erkläre Unterschiede zwischen Verkauf, Journal und Zahlung. Nur lesen."
 ---
 
 # Fin3000 Buchhaltung
@@ -8,12 +8,22 @@ description: Analysiere die Buchhaltung von Selbstständigen, Freelancern, GbR, 
 Erstelle einen belegbaren, grundsätzlich nur lesenden Finanzüberblick aus den
 Fin3000-Daten des verbundenen Kontos.
 
-Bei einem ausdrücklichen Auftrag zum Erledigen oder Korrigieren verwende
-`fin3000-buchhaltung-vervollstaendigen`. Dessen Revision 1 prüft vorhandene
-Rechnungen und veröffentlichte Dateien vor neuen Uploads. Ein Ownerpostfach ohne
-feste Firmenbindung ist nicht automatisch unkonfiguriert. Fehlende Revision oder
-Werkzeuge im Host als Abdeckungsgrenze nennen; keine Parameter erfinden und
-keine Vollständigkeit aus einer einzelnen Suchseite ableiten.
+## Welche Zahl wird gesucht?
+
+- „Wie viel Gewinn hatten wir im März?“ Für eine kurze Auskunft
+  `get_financial_report` mit Firma und Zeitraum lesen. Bei „Wer schuldet
+  uns heute Geld?“ `list_open_items` verwenden. Ein früheres `as_of`
+  bestimmt Überfälligkeit und Skonto der heute offenen Posten. Daraus
+  lässt sich kein früherer Saldo ableiten.
+- „Warum weicht der Umsatz von der BWA ab?“ Für dieselbe Firma und
+  Datumsgrenze Verkaufsumsatz, Journal und bei Bedarf Bankbewegungen
+  getrennt ausweisen. An einer auffälligen Rechnung Belegdatum, Buchung
+  und tatsächlichen Zahlungseingang vergleichen. Nur belegte Unterschiede
+  erklären. Suchtreffer ersetzen keine Berichtssumme.
+- Für benannte Berichte, Kontoblätter und die BWA mit Vorjahresvergleich
+  `fin3000-finanzberichte` verwenden. Bei Umsatz je Kunde, Produkt oder
+  Monat `fin3000-verkaufsberichte` nutzen. Für Reverse Charge und OSS
+  führt `fin3000-steuererklaerungen` durch die Prüfung.
 
 ## Vorgehen
 
@@ -24,7 +34,9 @@ keine Vollständigkeit aus einer einzelnen Suchseite ableiten.
    für jede Business Unit getrennt auf.
 3. Wähle nur die zum Auftrag passenden Werkzeuge:
    - `get_financial_report` für BWA, Einnahmen, Ausgaben und Ergebnis;
-   - `get_report` für die 15 Buchhaltungsberichte und den Umsatzbericht unter Verkauf (`sales_revenue`). Firma, Zeitraum und Berichtsart mit der Antwort nennen. Detailtabellen über ihren zurückgegebenen Schlüssel nachladen. Über `view=choices` Kassen, Produkte, Kostenstellen und Geschäftsjahre finden. Bei mehreren passenden Objekten die Auswahl klären.
+   - `get_report` für die in der App benannten Berichte. Detailtabellen mit
+     dem gelieferten Schlüssel und identischen Filtern nachladen. Bei mehreren
+     passenden Objekten die Auswahl klären.
    - `list_open_items` für offene Forderungen oder Verbindlichkeiten;
    - `search_sales_documents` und danach bei Bedarf `get_sales_document` für
      Ausgangsbelege;
