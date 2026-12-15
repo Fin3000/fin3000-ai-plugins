@@ -4,6 +4,8 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+- Der Steuer-Skill erklärt Reverse Charge, UStVA und ZM sowie die OSS-Quartalsprüfung. Er trennt Lesen, ausdrückliches Speichern und Abgabe.
+
 ## [1.4.0] - 2026-12-10
 
 ### Added
