@@ -17,8 +17,9 @@ Alle REST-Pfade unten beziehen sich auf
 Ein Programm kann eine reguläre Ausgangsrechnung in drei Schritten erstellen.
 Der Kontoinhaber wählt beim API-Schlüssel die benötigten Schreibrechte für
 Verkaufsbelege (`sales_documents`), Finalisierung (`invoice_finalize`) und
-Versand (`invoice_send`). Bei OAuth die Schreibfreigabe für „Belege und
-Zahlungen“ und die beiden Einzelrechte prüfen. Bei einem reinen Entwurfsauftrag
+Versand (`invoice_send`). Bei OAuth braucht der Entwurf beide Schreibbereiche
+`master_data` und `documents_payments`. Für die weiteren Schritte die beiden
+Einzelrechte prüfen. Bei einem reinen Entwurfsauftrag
 nach Schritt 1 aufhören.
 
 1. `POST operations/create-invoice-draft/` mit `customerId`, `businessUnitId`,
