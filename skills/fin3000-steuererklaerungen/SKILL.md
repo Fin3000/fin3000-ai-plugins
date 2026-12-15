@@ -72,9 +72,11 @@ gehören nicht in die Antwort an den Nutzer.
    die Auswirkungen zeigen, Ja abwarten und mit identischen Angaben, ID und
    Token wiederholen.
 3. Bei `queued` und `running` nach `poll_after_seconds` den Auftrag mit
-   `get_ustva_completion_status(job_id=...)` lesen. Nach Antwortverlust
-   alternativ mit `business_unit_id` und beiden Periodengrenzen suchen.
-   Auftrag und Zeitraum abgleichen, keinen parallelen Lauf starten.
+   `get_ustva_completion_status(job_id=...)` lesen. Geht die Startantwort
+   verloren, die ursprüngliche `request_id` als `job_id` verwenden. Das gilt
+   auch für Meldegruppen. Die Suche nach einer Firma und beiden
+   Periodengrenzen liefert nur den jüngsten passenden Auftrag. Bei unklarer
+   Zuordnung den Status klären und keinen weiteren Lauf starten.
 4. Bei `needs_input` oder `blocked` die offenen Punkte aus `open_facts` und
    `next_action` erklären. Für eine Belegfrage in `answers` die echte
    `fact_id` mit genau einer belegten `source_document_id` oder nach

@@ -102,7 +102,9 @@ bei diesem Versand die HTML-Vorlage durch Text. Für das gespeicherte Layout
   Gestaltung anzeigen. Wenn das PDF nicht darstellbar ist, `text_preview` zeigen.
 - Für Format (PDF, ZUGFeRD, XRechnung), Nummerierung oder Skonto die passenden
   `invoicing`-Felder prüfen. Zahlungsziel, Format und Skonto gelten für alle
-  Firmen des Kontos. Für einzelne Kunden die Kundenvorgaben prüfen.
+  Firmen des Kontos. Wenn der Auftrag nur eine Firma nennt, die Wirkung
+  auf alle Firmen erklären und vor dem Speichern die Zustimmung zur
+  kontoweiten Änderung abwarten. Für einzelne Kunden die Kundenvorgaben prüfen.
   XRechnung muss zuerst in den Firmeneinstellungen aktiviert sein.
   Geerbte Nummerierung lässt sich nur an der übergeordneten Firma ändern.
   Für die Gestaltung `design.preset` aus `options.presets` und nur gewünschte

@@ -13,8 +13,8 @@ Eine Bedienungsanleitung ersetzt keine verfügbare Agentenaktion.
 ## Den Auftrag einordnen
 
 - „Mach meine Buchhaltung für November“ startet den Gesamtlauf unten.
-  Vorher nur unklare Firmen oder Zeiträume klären. Ohne genannten Zeitraum
-  gilt beim allgemeinen Auftrag das laufende Kalenderjahr bis heute.
+  Kläre vor dem Start, für welche Firma und welchen Zeitraum der Auftrag
+  gilt. Frage nach, wenn eine dieser Angaben fehlt oder mehrdeutig ist.
 - „Was fehlt im November?“ bleibt eine Prüfung mit
   `fin3000-monatsabschluss`. Für „Mach meine UStVA fertig“ zu
   `fin3000-steuererklaerungen` wechseln. Keinen zweiten Gesamtlauf starten.
