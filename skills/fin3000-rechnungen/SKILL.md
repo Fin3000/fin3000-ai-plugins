@@ -51,6 +51,14 @@ zur Adresse `get_client` lesen und die passende `billing_address_id` wählen.
 Adressänderung im Stammsatz und einmalige Rechnungsadresse unterscheiden.
 Für die reine Kundenpflege `fin3000-kunden` nutzen.
 
+## Eigene Rechnungsnummer
+
+Eine ausdrücklich gewünschte Nummer bei `create_invoice_draft` als Text
+übergeben, z. B. `"order_number":"000145"`. Führende Nullen erhalten.
+Ohne Angabe die Nummer weglassen. Die vorgeschlagene Nummer in der
+Vorschau zeigen und als geplant bezeichnen. Erst die Finalisierung
+vergibt die Nummer verbindlich.
+
 ## Freigabe und Ergebnis
 
 Verwende je Schreibauftrag eine stabile `request_id` (UUID). Im freigegebenen
@@ -62,8 +70,9 @@ Stammdatenänderungen gemeinsam zeigen. Erst nach einem Ja identisch mit
 Vorschau. Bei Antwortverlust denselben Auftrag mit gleicher ID wiederaufnehmen.
 
 Nach bestätigtem Erfolg Belegart, Firma, Entwurfsstatus und Link nennen.
-Finalisieren erfolgt in der App. Aus dem Wunsch nach einem Entwurf folgt
-kein Versandauftrag.
+Im MCP-Ablauf zum Finalisieren in die App führen. Bei einer automatischen
+Shop-Anbindung erklärt `fin3000-integrationen` die separaten REST-Aufrufe
+für Finalisierung und Versand. Aus einem Entwurfsauftrag folgt kein Versandauftrag.
 
 ## Ausgegebenen Beleg per E-Mail versenden
 

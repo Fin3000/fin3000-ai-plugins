@@ -1,6 +1,6 @@
 ---
 name: fin3000-integrationen
-description: "Erkläre die Fin3000 REST-API und Webhooks für CRM, Shop und eigene Programme. Hilf bei API-Schlüsseln, OAuth, Ereignisauswahl, Teilzahlungen, Zustellprotokoll, Testereignissen und REST-Beispielen nach der öffentlichen OpenAPI-Spezifikation."
+description: "Erkläre die Fin3000 REST-API und Webhooks für CRM, Shop und eigene Programme. Hilf bei automatischer Rechnungsstellung mit eigener Nummer und E-Mail-Versand, API-Schlüsseln, OAuth, Ereignisauswahl, Teilzahlungen, Zustellprotokoll, Testereignissen und REST-Beispielen nach der öffentlichen OpenAPI-Spezifikation."
 ---
 
 # REST-API und Webhooks verbinden
@@ -11,6 +11,38 @@ Programm eignet sich REST. Wenn das Programm auf eine Änderung reagieren
 soll, nutze einen Webhook und lies bei Bedarf den aktuellen Stand per REST.
 Alle REST-Pfade unten beziehen sich auf
 `https://api.fin3000.com/api/v1/integrations/`.
+
+## Eine Bestellung automatisch abrechnen
+
+Ein Programm kann eine reguläre Ausgangsrechnung in drei Schritten erstellen.
+Der Kontoinhaber wählt beim API-Schlüssel die benötigten Schreibrechte für
+Verkaufsbelege (`sales_documents`), Finalisierung (`invoice_finalize`) und
+Versand (`invoice_send`). Bei OAuth die Schreibfreigabe für „Belege und
+Zahlungen“ und die beiden Einzelrechte prüfen. Bei einem reinen Entwurfsauftrag
+nach Schritt 1 aufhören.
+
+1. `POST operations/create-invoice-draft/` mit `customerId`, `businessUnitId`,
+   `documentDate` und `items` aufrufen. Bei begrenzter Firmenfreigabe einen
+   bestehenden Kunden und freie Positionen mit `title` und `unitPrice` wählen.
+   Die zurückgegebene `documentId` bei der Bestellung als `{id}` speichern.
+2. `POST invoices/{id}/finalize/` mit `{}` übernimmt die geplante Nummer oder
+   vergibt sie automatisch. Eine eigene Nummer bei Schritt 1 oder 2 als Text
+   übergeben, etwa `{"orderNumber":"000145"}`. Schritt 2 hat Vorrang. Dort
+   bedeutet `{"orderNumber":""}` automatische Vergabe. Ein Entwurf reserviert
+   keine Nummer. Bei `409 number_taken` den Entwurf behalten, die Nummer
+   abstimmen und mit neuer Eingabe und neuer UUID finalisieren. Die endgültige
+   `orderNumber` speichern.
+3. `POST invoices/{id}/send/` mit `{}` verwendet die Firmenvorlage und die
+   primäre E-Mail-Adresse des Kunden. Die Antwort enthält die `emailLogId`.
+   `accepted` bedeutet Annahme durch den Mailserver. Das Ereignis
+   `invoice.finalized` allein belegt keinen Versand.
+
+Für jeden Schritt einen eigenen `Idempotency-Key` (UUID) bei der Bestellung
+speichern. Nach einem Timeout denselben Aufruf mit demselben Schlüssel
+wiederholen. Bei `202` die Wartezeit aus `Retry-After` einhalten. Bei
+`outcome_unknown` zuerst den Versand prüfen. Bei `rejected` die Ursache
+beheben und nur den Versand bewusst mit neuem Schlüssel wiederholen. Die
+ausgestellte Rechnung bleibt bestehen.
 
 ## Wann soll das CRM eine Rechnung als bezahlt markieren?
 
