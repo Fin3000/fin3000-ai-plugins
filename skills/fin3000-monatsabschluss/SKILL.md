@@ -16,12 +16,17 @@ letzten abgedeckten Tag und getrennt davon offene Einzelnachweise. Endet
 der Kartenimport am 26. Mai, bleiben 27.–31. Mai ungeprüft. Ein bereits
 gebuchter Einkauf über 119 € kann trotzdem eine Händlerrechnung erfordern.
 Auch Zahlungen mit Anhang einbeziehen. Ein Kartenbon allein belegt die
-Lieferung nicht. Den Inhalt über `get_booking_context` prüfen und bei
-fehlendem Zugriff gezielt nach der Rechnung fragen.
+Lieferung nicht. Ist die Zuordnung unklar, die Zahlung einzeln über
+`get_booking_context(transaction_ids=[Zahlungs-ID])` lesen. Die ID mit
+`selected_targets` abgleichen und den Anhang in `accounting_documents`
+prüfen. Bei fehlendem Zugriff gezielt nach der Rechnung fragen.
 Bei einer belegten Umbuchung keine zweite Rechnung anfordern. Bei
 `cashbook` Anfang plus Eingänge minus Ausgänge mit Schlussbestand und
-dem zugehörigen Kontenblatt abstimmen. Eine Differenz mit Richtung und
-Fundstellen zeigen. Die Klärung bleibt beim Nutzer.
+dem zugehörigen Kontenblatt abstimmen. Die Antwort mit der Differenz aus
+Kassenbuchsaldo minus Kontosaldo beginnen. Liegt sie über oder unter null,
+den höheren Bestand und den Unterschied nennen. Die datierten Einträge
+in Kassenbuch und Kontenblatt vergleichen und die Ursache mit beiden
+Fundstellen belegen. Die Klärung bleibt beim Nutzer.
 
 ## Was bedeutet „fertig“?
 

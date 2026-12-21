@@ -23,6 +23,10 @@ Teilzahlungen berücksichtigen. Eine Zahlungsanweisung belegt keinen Abfluss.
 `get_report` mit `report_type="liquidity_forecast"`, `date_from` und `weeks=3`
 lesen. Unterstützt sind 1 bis 26 Wochen. Startsaldo und Annahmen offenlegen,
 niedrigsten Wochenschluss und die zugrunde liegenden Fälligkeiten nennen.
+Für diese Woche den Schlüssel aus `tables[].key` der Wochenzeile als
+`section_key` mit `view=detail` und denselben Filtern erneut abrufen.
+Belegnummer, Datum, Zahlungsrichtung und Betrag am Einzelposten prüfen.
+Fehlen die Einzelposten, bleibt die genaue Fälligkeit offen.
 Bei 5.000 € Start, 1.600 € erwartetem Eingang und 3.000 € Ausgaben bleiben
 3.600 €. Ohne diesen Eingang wären es 2.000 €. Fehlende Verpflichtungen und
 offene Eingänge ausweisen. Keine Aussage über die Zahlungsfähigkeit an
@@ -87,9 +91,11 @@ der Umsatzbericht. Unterschiedliche Fragen erfordern unterschiedliche Zahlen.
 
 **Grenze bei offenen Posten.** `opos` betrachtet heute noch offene Posten.
 `as_of` bestimmt die Alters- und Skontoberechnung. Spätere Zahlungen werden
-nicht zurückgerechnet. Bei „Was war am 31. März offen?“ diese Grenze nennen
-und bei Bedarf einen damals gesicherten Bericht heranziehen. Ohne diesen
-keinen historischen Saldo ausgeben. Währungen getrennt ausweisen.
+nicht zurückgerechnet. Die Antwort nach Zeitpunkten aufteilen. Unter
+„Damals“ nur Werte aus einem damaligen Bericht oder einem belegten
+Zahlungsverlauf nennen. Fehlt beides, die Lücke nennen und den Auszug
+anfordern. Unter „Heute“ die Rechnung ohne `as_of` abrufen und Gesamtbetrag,
+Zahlungen und Rest mit der aktuellen Fundstelle angeben. Währungen trennen.
 
 ## Vom Bericht zur Quelle
 
