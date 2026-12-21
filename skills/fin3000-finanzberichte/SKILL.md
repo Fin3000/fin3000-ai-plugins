@@ -9,6 +9,9 @@ Beginne mit der Frage, die der Bericht beantworten soll. Liefere die
 aussagekräftigste Zahl zuerst und dann den Vergleich oder die Belegstelle.
 Nutze nur lesende Operationen. Eine Analyse erteilt keine Buchungsfreigabe.
 
+Für die Ursachen einer Ergebnisänderung zum Vorjahresmonat nutze
+`get_context(module="D001")`, sofern das Schema `module` anbietet.
+
 ## Warum steigt der Gewinn, obwohl auf dem Konto Geld fehlt?
 
 Bei Bedarf `get_context(workflow="reports")` lesen. Für denselben Zeitraum,

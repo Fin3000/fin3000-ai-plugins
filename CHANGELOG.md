@@ -4,7 +4,7 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
-- Für Plugin 1.6.0 vorgesehen. Die Anleitungen zeigen, wie sich Gewinne, Zahlungsflüsse und fehlende Belege erklären lassen. Für die Steuerberatung werden Differenzen mit Quellen und offenen Fragen aufbereitet. Zwei Originalhinweise mit Lizenznachweis sind als Vertiefung enthalten.
+- Für Plugin 1.6.0 vorgesehen. Der Einstieg und fünf Fachskills verweisen auf 148 einzeln abrufbare MCP-Prüfhilfen. Die Anleitungen zeigen, wie sich Gewinne, Zahlungsflüsse und fehlende Belege erklären lassen. Für die Steuerberatung werden Differenzen mit Quellen und offenen Fragen aufbereitet. Zwei Originalhinweise mit Lizenznachweis sind als Vertiefung enthalten.
 
 ## [1.5.0] - 2026-12-21
 

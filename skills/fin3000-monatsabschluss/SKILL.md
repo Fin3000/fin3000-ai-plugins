@@ -9,6 +9,9 @@ Erstelle eine lesende, nachvollziehbare Checkliste zur Vorbereitung eines
 Monatsabschlusses. Der Skill schließt keine Periode und nimmt keine
 Steuerübermittlung vor.
 
+Für die Abgrenzung von Lücken im Kontoauszug und offenen Buchungen nutze
+`get_context(module="F028")`, sofern das Schema `module` anbietet.
+
 ## Welche Belege fehlen trotz Buchung?
 
 Bei Bedarf `get_context(workflow="bookkeeping")` lesen. Zeige je Konto den

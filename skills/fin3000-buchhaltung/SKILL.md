@@ -8,6 +8,9 @@ description: "Beantworte kurze Fragen zu Buchungen, Gewinn, offenen Rechnungen, 
 Erstelle einen belegbaren, grundsätzlich nur lesenden Finanzüberblick aus den
 Fin3000-Daten des verbundenen Kontos.
 
+Für die Zuordnung einer BWA zum Kontenrahmen des Wirtschaftsjahres nutze
+`get_context(module="F037")`, sofern das Schema `module` anbietet.
+
 ## Woher kommt der offene Betrag?
 
 Für die Einordnung `get_context(workflow="reports")` nutzen. Im Bericht
