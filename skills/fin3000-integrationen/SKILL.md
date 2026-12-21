@@ -1,6 +1,6 @@
 ---
 name: fin3000-integrationen
-description: "Erkläre die Fin3000 REST-API und Webhooks für CRM, Shop und eigene Programme. Prüfe die Verfügbarkeit automatischer Rechnungsstellung mit eigener Nummer und E-Mail-Versand. Hilf bei API-Schlüsseln, OAuth, Ereignisauswahl, Teilzahlungen, Zustellprotokoll, Testereignissen und REST-Beispielen nach der öffentlichen OpenAPI-Spezifikation."
+description: "Erkläre die Fin3000 REST-API und Webhooks für CRM, Shop und eigene Programme. Prüfe die Verfügbarkeit automatischer Rechnungsstellung mit eigener Nummer und E-Mail-Versand, von Gutschriften, Stornos und Produktpflege. Hilf bei API-Schlüsseln, OAuth, Ereignisauswahl, Teilzahlungen, Zustellprotokoll, Testereignissen und REST-Beispielen nach der öffentlichen OpenAPI-Spezifikation."
 ---
 
 # REST-API und Webhooks verbinden
@@ -53,6 +53,37 @@ wiederholen. Bei `202` die Wartezeit aus `Retry-After` einhalten. Bei
 `outcome_unknown` zuerst den Versand prüfen. Bei `rejected` die Ursache
 beheben und nur den Versand bewusst mit neuem Schlüssel wiederholen. Die
 ausgestellte Rechnung bleibt bestehen.
+
+## Gutschrift, Storno und Entwurfspflege
+
+Auch hier zuerst Pfad und Freigabe prüfen. Jeder Schritt hat ein eigenes
+Recht und einen eigenen `Idempotency-Key`.
+
+- **Gutschrift:** `POST operations/create-credit-note-draft/` mit
+  `customerId` und `items` (positive Beträge). Für eine Gutschrift zu einer
+  ausgegebenen Rechnung `sourceDocumentId` mit `relation=followup`.
+  `dryRun=true` liefert eine Vorschau; für das echte Schreiben einen neuen
+  Schlüssel verwenden. Danach `POST credit-notes/{id}/finalize/` und bei
+  Bedarf `POST credit-notes/{id}/send/`. Eine Gutschrift kann mit der
+  Rechnung verrechnet werden. Sie storniert sie nicht und überweist kein Geld.
+- **Vollständiges Storno:** `POST invoices/{id}/void/` mit der ID der
+  ausgegebenen Rechnung erzeugt und stellt den exakten Gegenbeleg aus. Es
+  wird nichts erstattet. Zuerst mit `{"previewOnly":true}` `offsetCreditNotes`
+  und `offsetWarning` prüfen. Bereits verrechnete Gutschriften würden den
+  Saldo sonst doppelt mindern. Mit Journal jede Verrechnung zuerst über
+  `workflows/reverse-sales-payment/` zurücknehmen und dann die Gutschrift
+  mit `credit-notes/{id}/void/` stornieren. Ohne Journal nimmt das
+  Gutschrift-Storno die Verrechnung selbst zurück. Die Rechnung zuletzt
+  mit `{}` stornieren. Den Gegenbeleg versendet
+  `POST cancellations/{id}/send/`. Gibt es schon einen Stornoentwurf, in
+  Fin3000 prüfen.
+- **Entwurf ändern oder löschen:** `PATCH sales-documents/{id}/draft/` bzw.
+  `DELETE sales-documents/{id}/draft/` mit `modifiedAt` aus dem letzten
+  Lesen. Bei `409` neu lesen. Beim Ändern der Positionen jede bestehende
+  Positions-ID einmal zurückgeben oder in `removeItemIds` nennen.
+- **Produkte:** `POST operations/save-product/` legt mit `changes.title` ein
+  Produkt an oder ändert es mit `productId`. Nicht gesendete Felder bleiben
+  unverändert.
 
 ## Wann soll das CRM eine Rechnung als bezahlt markieren?
 

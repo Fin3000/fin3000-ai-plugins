@@ -99,6 +99,25 @@ Eine Bedienungsanleitung ersetzt keine verfügbare Agentenaktion.
   Zustimmung. Buchungsfreigaben decken diese Kosten nicht. Erhalte denselben
   Request bei Wiederholung; respektiere Quoten, OAuth-/Ownergrenze und SCA.
   Provider können keinen beliebigen historischen Zeitraum nachliefern.
+- Das Kontingent für manuelle Bankabrufe gilt je Bankzugang: 2 Abrufe in
+  24 Stunden bei bis zu 3 verbundenen Konten dieses Zugangs, jedes weitere
+  Konto bringt 2 weitere. Zwischen zwei Abrufen eines Zugangs liegen
+  mindestens 2 Stunden. `native_status` von `get_bookkeeping_source_status`
+  nennt `quota_limit` und `remaining_attempts` je Zugang
+  (`quota_unit=connection`), `next_allowed_at` und mit `quota_basis`, ob das
+  Limit des Zugangs (`connection`) oder die Obergrenze des Kontoinhabers
+  (`owner_total`) erschöpft ist. Diese Werte wiedergeben, nicht selbst
+  rechnen. Ist das Kontingent aufgebraucht, `next_allowed_at` nennen und
+  keinen weiteren Abruf versuchen. Trennen und Neuverbinden bringt keine
+  zusätzlichen Abrufe.
+- Weitere IBANs über einen bestehenden Bankzugang: `list_bookkeeping_sources`
+  kennzeichnet solche Konten mit `status=see_additional_account_status` und
+  der Grenze `approval_in_app_only`. `get_bookkeeping_source_status` für
+  dieses Konto liefert `additional_account` (`state`, `binding_status`,
+  `import_status`, `next_action`). Eine offene Bankfreigabe hat Vorrang.
+  Freigabe und Kontoerweiterung erledigt der Kontoinhaber in der App; bei
+  `next_action=open_app` dorthin führen, bei `wait` später erneut lesen.
+  Einen bekannten Auftrag mit derselben `request_id` nachlesen.
 - Verarbeite vorhandene veröffentlichte Dateien vor neuen Uploads. Nutze
   `process_bookkeeping_document` mit der ursprünglichen `file_id`, dem gerade
   gelesenen `source_fingerprint`, einer stabilen `request_id` und der getrennten
@@ -251,6 +270,13 @@ anbieten.
    - `reverse_bookings` (`reverse`, Pflicht `booking_date` und `reason`):
      vollständige Gegenbuchung oder der Storno der zugehörigen Zahlung bzw.
      Anpassung. Das Buchungsdatum nennt der Nutzer; nicht erfinden.
+   - Einzelne Journalpositionen: `unbook_bookings` und `reverse_bookings`
+     nehmen im manuellen Ablauf auch `journal_entry`-IDs aus
+     `get_booking_context`. Einzelzeilen nur in einer freien Buchung ohne
+     Bank-, Zahlungs- oder Belegbezug; sonst die ganze Zahlung wählen oder in
+     Fin3000 bearbeiten. Offene Belegvorsteuer nur vollständig entbuchen; ihr
+     Storno erfolgt in Fin3000. Der Storno ist auf oder nach dem Datum der
+     Originale datiert.
    - `cancel_bookings` ist nur der begrenzte Alias für `unbook`/`reverse` im
      manuellen Ablauf; bevorzugt die beiden Einzelwerkzeuge.
    - `create_booking` (`create`): genau ein neuer EUR-Buchungsvorgang ohne
