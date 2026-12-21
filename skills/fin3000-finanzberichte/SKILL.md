@@ -9,6 +9,32 @@ Beginne mit der Frage, die der Bericht beantworten soll. Liefere die
 aussagekräftigste Zahl zuerst und dann den Vergleich oder die Belegstelle.
 Nutze nur lesende Operationen. Eine Analyse erteilt keine Buchungsfreigabe.
 
+## Warum steigt der Gewinn, obwohl auf dem Konto Geld fehlt?
+
+Bei Bedarf `get_context(workflow="reports")` lesen. Für denselben Zeitraum,
+dieselbe Firma und Währung die relevante BWA-Zeile über `susa` und
+`account_sheet` erklären. Bei 1.200 € im Vorjahr und 3.200 € heute beträgt
+die Veränderung +2.000 €. Eine offene Rechnung kann einen ausbleibenden
+Geldeingang erklären. Erst bei passender Zuordnung als Ursache nennen.
+Teilzahlungen berücksichtigen. Eine Zahlungsanweisung belegt keinen Abfluss.
+
+## Reicht das Geld für die nächsten drei Wochen?
+
+`get_report` mit `report_type="liquidity_forecast"`, `date_from` und `weeks=3`
+lesen. Unterstützt sind 1 bis 26 Wochen. Startsaldo und Annahmen offenlegen,
+niedrigsten Wochenschluss und die zugrunde liegenden Fälligkeiten nennen.
+Bei 5.000 € Start, 1.600 € erwartetem Eingang und 3.000 € Ausgaben bleiben
+3.600 €. Ohne diesen Eingang wären es 2.000 €. Fehlende Verpflichtungen und
+offene Eingänge ausweisen. Keine Aussage über die Zahlungsfähigkeit an
+einzelnen Tagen oder die Insolvenzreife ableiten.
+
+Jeden wesentlichen Wert per zurückgegebenem Link oder über Bericht, Filter
+und Zeile auffindbar machen. Bei geändertem Datenstand betroffene Werte
+erneut lesen. Ohne gemeinsamen Stand die Beobachtungen getrennt erklären.
+
+Nur zur Vertiefung bei Vorzeichenwechsel oder fehlendem Zugriff die
+[Hinweise zum Berichtsvergleich](references/steuerpruefung/originale.md) lesen.
+
 ## Wie stehen wir gegenüber dem Vorjahr da?
 
 Bei „Wie lief der September 2026 im Vergleich zum Vorjahr?“ die vorhandene

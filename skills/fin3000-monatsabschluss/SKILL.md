@@ -9,6 +9,20 @@ Erstelle eine lesende, nachvollziehbare Checkliste zur Vorbereitung eines
 Monatsabschlusses. Der Skill schließt keine Periode und nimmt keine
 Steuerübermittlung vor.
 
+## Welche Belege fehlen trotz Buchung?
+
+Bei Bedarf `get_context(workflow="bookkeeping")` lesen. Zeige je Konto den
+letzten abgedeckten Tag und getrennt davon offene Einzelnachweise. Endet
+der Kartenimport am 26. Mai, bleiben 27.–31. Mai ungeprüft. Ein bereits
+gebuchter Einkauf über 119 € kann trotzdem eine Händlerrechnung erfordern.
+Auch Zahlungen mit Anhang einbeziehen. Ein Kartenbon allein belegt die
+Lieferung nicht. Den Inhalt über `get_booking_context` prüfen und bei
+fehlendem Zugriff gezielt nach der Rechnung fragen.
+Bei einer belegten Umbuchung keine zweite Rechnung anfordern. Bei
+`cashbook` Anfang plus Eingänge minus Ausgänge mit Schlussbestand und
+dem zugehörigen Kontenblatt abstimmen. Eine Differenz mit Richtung und
+Fundstellen zeigen. Die Klärung bleibt beim Nutzer.
+
 ## Was bedeutet „fertig“?
 
 - „Ist der März vollständig?“ verlangt die Prüfung unten. „Ist der März
