@@ -1,6 +1,6 @@
 ---
 name: fin3000-rechnungen
-description: "Erstelle in Fin3000 Entwürfe für Angebote, Auftragsbestätigungen, Lieferscheine, Abschlags-, Teil- und Schlussrechnungen, Rechnungen (auch § 25a) und Gutschriften. Prüfe offene Kundenrechnungen oder versende einen ausgegebenen Beleg per E-Mail."
+description: "Erstelle in Fin3000 Entwürfe für Angebote, Auftragsbestätigungen, Lieferscheine, Abschlags-, Teil- und Schlussrechnungen, Rechnungen (auch § 25a) und Gutschriften. Prüfe offene Kundenrechnungen, versende einen ausgegebenen Beleg per E-Mail oder lege Produkte und Dienstleistungen an und ändere sie."
 ---
 
 # Verkaufsbeleg erstellen, prüfen oder versenden
@@ -22,6 +22,11 @@ Kläre die Absicht, falls „schick mir“ auch einen Link im Chat meinen kann.
   `customer_name` oder die `customer_id` und die `items`. Mehrere Firmen per
   `business_unit_name` oder `business_unit_id` unterscheiden. `get_context`
   bei Bedarf laden. Fehlende Leistungen, Preise und Mengen gezielt klären.
+- OSS-Erlöskonten (SKR03 8320/8331, SKR04 4320/4331) haben in
+  `get_context` keinen eigenen Steuersatz: `tax_rate` ist `null`,
+  `tax_rate_basis` ist `destination_country`. Es gilt der Satz des
+  EU-Bestimmungslands; die Entwurfsvorschau zeigt ihn je Position. Keinen
+  Satz selbst einsetzen.
 
 ## Passenden Entwurf wählen
 
@@ -95,6 +100,33 @@ für Finalisierung und Versand bereits verfügbar und freigegeben sind. Aus eine
    Bei `rejected` den Grund nennen. Bei `outcome_unknown` oder Antwortverlust
    nur denselben Aufruf mit derselben ID zur Klärung wiederholen. Den
    angebotenen Protokolllink teilen. Keine zweite Mail auf Verdacht senden.
+
+## Produkte und Dienstleistungen pflegen
+
+„Leg das Produkt Wartungspauschale für 90 € an“ oder „Erhöhe den Preis“
+pflegt den Produktkatalog mit `save_product`, nicht den Beleg.
+
+1. Vorhandene Produkte mit `get_report` (`report_type=sales_revenue`,
+   `view=choices`, `lookup=product`) suchen. Inaktive Produkte erscheinen
+   dort mit `active=false`.
+2. Zum Anlegen `product_id` weglassen und in `changes` mindestens `title`
+   übergeben. Zum Ändern die gefundene `product_id` und nur die gewünschten
+   Felder senden, etwa `price`, `cost`, `description`, `unit_type`, `sku`,
+   `ean`, `product_type` (`goods` oder `service`) oder `business_unit_id`.
+   Nicht gesendete Felder bleiben unverändert, `null` leert ein Feld.
+3. Ein Erlöskonto nur als `account_id` aus `search_datev_accounts` setzen.
+4. `active=false` deaktiviert, `active=true` reaktiviert. Endgültiges
+   Löschen gibt es hier nicht.
+5. Meldet Fin3000 beim Anlegen `duplicate_product` (gleiche SKU oder
+   gleicher Titel), den Treffer zeigen. Nur auf ausdrücklichen Wunsch mit
+   `allow_duplicate=true` wiederholen.
+6. Bei einem §25a-Produkt ändert man die Steuerart in der App
+   (`tax_case_in_app`).
+
+Freigabe wie bei Belegen: im Direktmodus mit stabiler `request_id`, für
+„erst zeigen“ `execution_mode=manual`. Die Vorschau zeigt Vorher und
+Nachher. Nach dem Ja identisch mit `confirmation_token` wiederholen. Bei
+`preview_changed` neu lesen und neu zeigen.
 
 ## Waren nach §25a (Differenzbesteuerung) abrechnen
 

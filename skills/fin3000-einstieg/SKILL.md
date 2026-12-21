@@ -34,7 +34,7 @@ Schritt. Eine Frage nach dem Vorgehen erteilt keinen Schreibauftrag.
 | „Wie meldet Fin3000 eine Zahlung ans CRM?“ oder „Wie lese ich die BWA per REST?“ | `fin3000-integrationen` |
 | „Ist der März vollständig gebucht?“ | `fin3000-monatsabschluss` |
 | „Erledige März“, „Buche das um“, „Erfasse die Anlage“ | `fin3000-buchhaltung-vervollstaendigen` |
-| „Erstelle ein Angebot“, „Mach daraus einen Lieferschein“, „Schick diese Rechnung“ | `fin3000-rechnungen` |
+| „Erstelle ein Angebot“, „Mach daraus einen Lieferschein“, „Schick diese Rechnung“, „Leg ein neues Produkt an“ | `fin3000-rechnungen` |
 | „Ändere die Adresse des Lieferanten“ | `fin3000-kunden` |
 | „Ordne diesen Beleg zu“, „Leite die gespeicherte Datei weiter“ | `fin3000-belege` |
 | „Gestalte das E-Mail-Layout“, „Zeig mein Rechnungs-PDF“, „Ändere den Absender“ | `fin3000-firma-einrichten` |

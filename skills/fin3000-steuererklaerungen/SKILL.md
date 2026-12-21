@@ -353,7 +353,11 @@ Bereithalten: Steuernummer und Finanzamt in den Stammdaten, ELSTER-Zertifikat,
 die gebuchten Belege des Jahres. Dazu je Abgabe:
 
 - **EÜR:** Fehlt die EÜR des Vorjahres in Fin3000, die Vorjahreswerte zu
-  Schuldzinsen aus der alten Erklärung.
+  Schuldzinsen aus der alten Erklärung. Für regelmäßig wiederkehrende
+  Zahlungen rund um den Jahreswechsel (22.12. bis 10.01., Zehn-Tage-Regel)
+  zeigt Fin3000 eine Auswahl zur Jahreszuordnung; der Nutzer entscheidet sie
+  in der App. Die Berechnung berücksichtigt weiterhin alle Zahlungen des
+  Jahres. Konten unter „Sonstiges“ fließen ohne zusätzliche Bestätigung ein.
 - **Gewerbesteuer:** Gemeinden der Betriebsstätten; den Gewerbeverlust aus dem
   letzten Bescheid, wenn Fin3000 ihn nicht kennt; einen Grund für jeden Betrag,
   der von den Buchungen abweicht.

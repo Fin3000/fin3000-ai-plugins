@@ -4,9 +4,23 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
-- Drei neue Skills erklären Finanzberichte mit Vorjahresvergleich, Verkaufsanalysen und die Anbindung über REST-API und Webhooks. Die neun bisherigen Skills zeigen, wie man E-Mail-Vorlagen gestaltet, Verkaufsbelege aus vorhandenen Dokumenten erstellt und zwischen Prüfung, Vorschau und Ausführung unterscheidet. Die UStVA-Anleitung erklärt den Gesamtlauf und seine Fortsetzung. Vor der automatischen Abrechnung einer Bestellung prüft der Integrations-Skill die verfügbaren REST-Aufrufe und Freigaben.
+## [1.5.0] - 2026-12-21
 
+Skills auf den Stand von Fin3000 v0.69.3 gebracht.
+
+### Added
+
+- Drei neue Skills erklären Finanzberichte mit Vorjahresvergleich, Verkaufsanalysen und die Anbindung über REST-API und Webhooks. Die neun bisherigen Skills zeigen, wie man E-Mail-Vorlagen gestaltet, Verkaufsbelege aus vorhandenen Dokumenten erstellt und zwischen Prüfung, Vorschau und Ausführung unterscheidet. Die UStVA-Anleitung erklärt den Gesamtlauf und seine Fortsetzung. Vor der automatischen Abrechnung einer Bestellung prüft der Integrations-Skill die verfügbaren REST-Aufrufe und Freigaben.
 - Der Steuer-Skill erklärt Reverse Charge, UStVA und ZM sowie die OSS-Quartalsprüfung. Er trennt Lesen, ausdrückliches Speichern und Abgabe.
+- Der Rechnungs-Skill legt Produkte und Dienstleistungen an, ändert sie und deaktiviert oder reaktiviert sie (`save_product`, Fin3000 v0.66.0).
+- Der Integrations-Skill erklärt REST-Gutschriften, das vollständige Rechnungsstorno mit Prüfung verrechneter Gutschriften (`previewOnly`, `offsetCreditNotes`), das Ändern und Löschen von Entwürfen sowie die Produktpflege per REST (Fin3000 v0.66.0/v0.67.0).
+- Der Vervollständigungs-Skill erklärt den Status weiterer IBANs über einen bestehenden Bankzugang (`additional_account`, Freigabe nur in der App; Fin3000 v0.68.0) und das Kontingent manueller Bankabrufe je Bankzugang: 2 Abrufe in 24 Stunden bis 3 Konten, +2 je weiterem Konto, mit `quota_unit` und `quota_basis` im Status (Fin3000 v0.69.3).
+- Der Vervollständigungs-Skill beschreibt das Entbuchen und Stornieren einzelner Journalpositionen in freien Buchungen (Fin3000 v0.65.0).
+
+### Changed
+
+- Der Rechnungs-Skill erklärt OSS-Erlöskonten in `get_context`: `tax_rate: null` mit `tax_rate_basis: "destination_country"`, der Satz des Bestimmungslands steht je Position in der Vorschau (Fin3000 v0.69.1).
+- Der Steuer-Skill nennt die EÜR-Jahreszuordnung wiederkehrender Zahlungen rund um den Jahreswechsel und die Übernahme der Konten unter „Sonstiges“ (Fin3000 v0.69.0).
 
 ## [1.4.0] - 2026-12-10
 
