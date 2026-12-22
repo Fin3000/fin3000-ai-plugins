@@ -1,6 +1,6 @@
 ---
 name: fin3000-einstieg
-description: "Zeige beim Einstieg in Fin3000, welche Firmen, Funktionen und Rechte verfügbar sind. Finde den richtigen Ablauf, verlinke gefilterte Listen, setze eine Arbeitsmappe fort oder reiche Produktfeedback ein."
+description: "Zeige beim Einstieg in Fin3000, welche Firmen, Funktionen und Rechte verfügbar sind. Finde Prüfhilfen zu Steuern, Belegen, Lohn und eAU, wähle den richtigen Ablauf, verlinke gefilterte Listen, setze eine Arbeitsmappe fort oder reiche Produktfeedback ein."
 ---
 
 # Mit Fin3000 arbeiten
@@ -8,6 +8,17 @@ description: "Zeige beim Einstieg in Fin3000, welche Firmen, Funktionen und Rech
 Ermittle, ob der Nutzer etwas verstehen, nachsehen, ausprobieren oder
 ausführen möchte. Antworte mit dem Ergebnis und einem passenden nächsten
 Schritt. Eine Frage nach dem Vorgehen erteilt keinen Schreibauftrag.
+
+## Thema einer Prüfung finden
+
+Wenn `get_context` das Feld `module` anbietet, frage mit wenigen Begriffen
+ohne Personenbezug, etwa `get_context(module="eAU")`. Bei mehreren Treffern
+die passende Kennung aus `notes` nachladen. Für den Abrufstatus eignet sich
+`get_context(module="F068")`, für abgedeckte Zeiträume `module="F071"`.
+Bei Lohnfragen nur anonymisierte Angaben verwenden. Keine Personalakten
+anfordern. Für eine Übersicht mit `module="?"` starten. Ein Bereich wie
+`module="H"` nennt bei Bedarf die Folgeseite, etwa `module="H:2"`.
+Auf älteren Servern die bisherigen Arbeitsabläufe verwenden.
 
 ## Die passende Funktion finden
 

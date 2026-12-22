@@ -8,6 +8,19 @@ description: "Beantworte kurze Fragen zu Buchungen, Gewinn, offenen Rechnungen, 
 Erstelle einen belegbaren, grundsätzlich nur lesenden Finanzüberblick aus den
 Fin3000-Daten des verbundenen Kontos.
 
+Für die Zuordnung einer BWA zum Kontenrahmen des Wirtschaftsjahres nutze
+`get_context(module="F037")`, sofern das Schema `module` anbietet.
+
+## Woher kommt der offene Betrag?
+
+Für die Einordnung `get_context(workflow="reports")` nutzen. Im Bericht
+`get_report(report_type="opos")` Kundenrechnungen mit `side="receivable"`
+und Lieferantenrechnungen mit `side="payable"` abfragen. Bei 1.190 €
+Rechnungsbetrag und 400 € späterer Zahlung sind aktuell 790 € offen.
+Für den früheren Stichtag den damaligen Bericht oder eine belegte
+Zahlungshistorie heranziehen. Die heutige Liste allein reicht dafür nicht.
+Belegnummer, Datum und den nächsten sinnvollen Prüfschritt nennen.
+
 ## Welche Zahl wird gesucht?
 
 - „Wie viel Gewinn hatten wir im März?“ Für eine kurze Auskunft

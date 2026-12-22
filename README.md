@@ -87,6 +87,30 @@ claude plugin uninstall fin3000@fin3000-plugins
 Trenne die Verbindung zusätzlich in Fin3000 unter Sicherheit
 (<https://app.fin3000.com/security>), damit kein Zugriff bestehen bleibt.
 
+## Zahlen und Belege prüfen
+
+Du kannst in eigenen Worten fragen, etwa „Reicht der Kartenbon als Nachweis?“.
+Der Assistent lädt über das verbundene Fin3000-MCP die passende von 148
+Prüfhilfen. 63 betreffen Belege, Berichte, Zahlungen und Umsatzsteuer.
+67 helfen dir, eine Frage mit Belegen für die Beratung vorzubereiten.
+18 helfen bei Lohnfragen anhand anonymisierter Angaben.
+
+Für direkte MCP-Aufrufe liefert `get_context(module="?")` die Bereiche,
+`get_context(module="Kartenbon")` sucht nach einem Thema und
+`get_context(module="F042")` öffnet die konkrete Anleitung. Die Antwort
+steht in `notes`. Eine ältere Verbindung ohne `module` bietet weiterhin
+die bisherigen Arbeitsabläufe. Die Prüfhilfen ändern keine Daten.
+
+„Welche Lieferantenrechnungen fehlen im Mai, auch bei bereits gebuchten
+Zahlungen?“ oder „Warum hat sich mein Gewinn gegenüber dem Vorjahr
+verändert?“ Die Anleitung hilft, Fundstellen und offene Fragen zu trennen.
+Bitte gib Firma und Zeitraum an, wenn mehr als eine Auswahl infrage kommt.
+
+Die Finanzberichte und die Belegprüfung verweisen zur Vertiefung auf zwei
+[Originalauszüge](skills/fin3000-finanzberichte/references/steuerpruefung/originale.md).
+Dort findest du auch die Herkunft und die Lizenzhinweise. Die Verbindung
+lädt dafür keine Inhalte von GitHub nach.
+
 ## Hilfe
 
 - Anleitung: <https://fin3000.com/hilfe/ki-assistent-mit-mcp-verbinden/>
@@ -109,10 +133,11 @@ backend repository under `src/mcp_server`.
 .claude-plugin/marketplace.json    Claude Code marketplace catalog
 .mcp.json                          Claude remote-MCP configuration
 skills/*/SKILL.md                  host-neutral workflows
+skills/fin3000-finanzberichte/references/steuerpruefung/  excerpts, sources and notices
 ```
 
 ### Build and verify
 
-This repository holds only Markdown, JSON and PNG files. Packaging,
+This repository holds guides, licenses, metadata and icons. Packaging,
 validation and directory submission are maintained in the Fin3000 backend
 repository.

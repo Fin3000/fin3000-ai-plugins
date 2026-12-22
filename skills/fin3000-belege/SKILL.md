@@ -8,6 +8,20 @@ description: "Bearbeite einzelne Belege und Eingangsrechnungen in Fin3000. Finde
 Bearbeite einzelne Belege, die der Nutzer nennt. Ein ganzer Zeitraum oder
 „alles erledigen“ gehört zu `fin3000-buchhaltung-vervollstaendigen`.
 
+Für die Frage, was ein Kartenbon bei einer gebuchten Zahlung belegt, nutze
+`get_context(module="F042")`, sofern das Schema `module` anbietet.
+
+## Was weicht bei meiner E-Rechnung ab?
+
+Bei Bedarf `get_context(workflow="vat")` lesen. Sichtbare Rechnung und
+strukturierte Daten mit Belegnummer und Fundstelle getrennt prüfen. Wenn
+im Bild 380 € und in der einsehbaren XML 0 € stehen, beide Beträge und die
+Differenz angeben. Ist nur das Bild zugänglich, die XML anfordern. Aus dem
+OCR-Ergebnis lässt sich kein geprüfter Vergleich ableiten. Ursprungsbeleg,
+Korrektur und Eingangsdatum auseinanderhalten. Keine Buchung ändern.
+Bei fehlendem Zugriff helfen die
+[Hinweise zum Belegnachweis](../fin3000-finanzberichte/references/steuerpruefung/originale.md).
+
 ## Datei finden, verlinken oder weiterleiten
 
 „Wo ist die Rechnung?“ kann eine Lieferantenrechnung, einen eigenen
