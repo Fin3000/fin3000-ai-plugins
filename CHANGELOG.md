@@ -2,6 +2,10 @@
 
 All notable changes to the Fin3000 AI plugin packages are documented here.
 
+## [Unreleased]
+
+- Die gemeinsame Paketversion steigt für die aktualisierte Funktionsbeschreibung im ChatGPT-Verzeichnis auf 1.6.2. Die Claude-Anleitungen und die MCP-Verbindung bleiben unverändert.
+
 ## [1.6.1] - 2026-12-23
 
 Skills auf den Stand von Fin3000 v0.72.0 gebracht.
