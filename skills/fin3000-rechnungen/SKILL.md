@@ -32,7 +32,7 @@ Kläre die Absicht, falls „schick mir“ auch einen Link im Chat meinen kann.
 
 | Wunsch | Operation | Besonderheit |
 |---|---|---|
-| Angebot oder neue Angebotsversion | `create_offer_draft` | Gültigkeit auf Wunsch als `valid_until` |
+| Angebot | `create_offer_draft` | Gültigkeit auf Wunsch als `valid_until` |
 | Auftragsbestätigung | `create_order_confirmation_draft` | Auch aus einem Angebot |
 | Lieferschein | `create_delivery_note_draft` | Auch aus einer Auftragsbestätigung |
 | Abschlag oder Teilleistung | `create_partial_invoice_draft` | `partial_kind=advance_payment` für Vorauszahlung, `partial_performance` für Teilleistung. Bei Unklarheit fragen |
@@ -40,7 +40,8 @@ Kläre die Absicht, falls „schick mir“ auch einen Link im Chat meinen kann.
 | Gutschrift | `create_credit_note_draft` | Positive Beträge, ggf. aus einer geeigneten ausgegebenen Rechnung. Alte Rechnungskorrekturen nur lesen |
 
 Bei einem Folgebeleg die gefundene `source_document_id` mit `relation=followup`
-verwenden, für eine zulässige neue Version derselben Art `relation=version`.
+verwenden. `relation=version` nur für eine neu nummerierte Kopie derselben Art.
+Bestehende Angebote und Lieferscheine bearbeitet der Nutzer direkt in der App.
 Firma und Kunde stammen aus der Quelle. Bei einer verknüpften Rechnung
 auch keine eigenen Positionen übergeben. Erlaubt ein anderer Belegtyp
 `items`, ersetzen sie die Quellpositionen. Nur bei gewünschter Abweichung

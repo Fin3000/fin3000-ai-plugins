@@ -13,7 +13,10 @@ Schritt. Eine Frage nach dem Vorgehen erteilt keinen Schreibauftrag.
 
 Wenn `get_context` das Feld `module` anbietet, frage mit wenigen Begriffen
 ohne Personenbezug, etwa `get_context(module="eAU")`. Bei mehreren Treffern
-die passende Kennung aus `notes` nachladen. Für den Abrufstatus eignet sich
+die passende Kennung aus `notes` nachladen, etwa
+`get_context(module_ids=["F042"])`. Bis zu drei bekannte Kennungen passen in
+eine Liste. Ältere Server ohne `module_ids` nehmen die Kennungen weiter als
+`module="F042 D001"`. Für den Abrufstatus eignet sich
 `get_context(module="F068")`, für abgedeckte Zeiträume `module="F071"`.
 Bei Lohnfragen nur anonymisierte Angaben verwenden. Keine Personalakten
 anfordern. Für eine Übersicht mit `module="?"` starten. Ein Bereich wie
