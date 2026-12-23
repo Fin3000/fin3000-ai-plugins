@@ -2,9 +2,18 @@
 
 All notable changes to the Fin3000 AI plugin packages are documented here.
 
-## [Unreleased]
+## [1.6.1] - 2026-12-23
 
-- Für Plugin 1.6.0 vorgesehen. Der Einstieg und fünf Fachskills verweisen auf 148 einzeln abrufbare MCP-Prüfhilfen. Die Anleitungen zeigen, wie sich Gewinne, Zahlungsflüsse und fehlende Belege erklären lassen. Für die Steuerberatung werden Differenzen mit Quellen und offenen Fragen aufbereitet. Zwei Originalhinweise mit Lizenznachweis sind als Vertiefung enthalten.
+Skills auf den Stand von Fin3000 v0.72.0 gebracht.
+
+### Changed
+
+- Der Einstieg lädt bekannte Prüfhilfen gezielt über `module_ids` (bis zu drei Kennungen, Fin3000 v0.71.0). Ältere Server nehmen die Kennungen weiter über `module`.
+- Der Rechnungs-Skill erklärt, dass bestehende Angebote und Lieferscheine in der App bearbeitet werden. `relation=version` gilt nur noch für eine neu nummerierte Kopie (Fin3000 v0.72.0).
+
+## [1.6.0] - 2026-12-22
+
+- Der Einstieg und fünf Fachskills verweisen auf 148 einzeln abrufbare MCP-Prüfhilfen. Die Anleitungen zeigen, wie sich Gewinne, Zahlungsflüsse und fehlende Belege erklären lassen. Für die Steuerberatung werden Differenzen mit Quellen und offenen Fragen aufbereitet. Zwei Originalhinweise mit Lizenznachweis sind als Vertiefung enthalten.
 
 ## [1.5.0] - 2026-12-21
 
