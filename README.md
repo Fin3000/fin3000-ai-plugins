@@ -1,9 +1,6 @@
 # Fin3000 für Claude
 
-**Claude macht deine Buchhaltung – du gibst nur frei.** Belege suchen,
-Kontoauszüge abgleichen, Buchungen nachtragen: Fin3000 verbindet Claude
-per OAuth mit deiner Buchhaltung, gemacht für Selbstständige,
-Freelancer, GbR, UG und GmbH in Deutschland.
+Rechnungen schreiben und Buchhaltung erledigen – für Selbstständige und Unternehmen jeder Größe in Deutschland. Mit Fin3000 buchst du in Claude Code nach dem DATEV-Kontenrahmen SKR03 oder SKR04, gleichst Zahlungen ab und erstellst den DATEV-Export.
 
 Sag einfach „Mach meine Buchhaltung für Oktober“: Claude ordnet Belege den
 Kontobewegungen zu, schlägt die Kontierung nach SKR03 oder SKR04 vor und
@@ -126,25 +123,23 @@ lädt dafür keine Inhalte von GitHub nach.
 
 ---
 
-## For maintainers
+## Hinweise zur Pflege
 
-This repository is the Fin3000 plugin for Claude Code. Its twelve skills are
-host-neutral and connect to the OAuth-protected remote MCP endpoint
-`https://api.fin3000.com/mcp`. The production MCP server lives in the Fin3000
-backend repository under `src/mcp_server`.
+Das Plugin umfasst zwölf Anleitungen. Es verbindet sich über OAuth mit
+`https://api.fin3000.com/mcp`. Der Server liegt im Fin3000-Backend unter
+`src/mcp_server`.
 
-### Layout
+### Verzeichnisstruktur
 
 ```text
-.claude-plugin/plugin.json         Claude Code manifest incl. directory fields
-.claude-plugin/marketplace.json    Claude Code marketplace catalog
-.mcp.json                          Claude remote-MCP configuration
-skills/*/SKILL.md                  host-neutral workflows
-skills/fin3000-finanzberichte/references/steuerpruefung/  excerpts, sources and notices
+.claude-plugin/plugin.json         Plugin-Manifest und Angaben für das Verzeichnis
+.claude-plugin/marketplace.json    Katalog für Claude Code
+.mcp.json                          Verbindung mit dem MCP-Server
+skills/*/SKILL.md                  Anleitungen für die einzelnen Aufgaben
+skills/fin3000-finanzberichte/references/steuerpruefung/  Auszüge und Quellen
 ```
 
-### Build and verify
+### Paket erstellen und prüfen
 
-This repository holds guides, licenses, metadata and icons. Packaging,
-validation and directory submission are maintained in the Fin3000 backend
-repository.
+Dieses Repository enthält Anleitungen, Lizenzen, Metadaten und Symbole.
+Die Werkzeuge für Paketbau, Prüfung und Einreichung liegen im Fin3000-Backend.
