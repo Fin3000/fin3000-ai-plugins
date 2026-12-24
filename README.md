@@ -58,7 +58,10 @@ mit Kunde, Betrag, Fälligkeit und einem Link in deine Fin3000-Daten.
 **Freigabe und Versand.** Fragen nach Zahlen und die Monatsprüfung bleiben
 lesend. Freigegebene Aktionen können im Direktmodus sofort speichern oder
 versenden. Bitte vor der Aktion um eine Vorschau, wenn du erst prüfen möchtest.
-Ein Entwurf wird in der App finalisiert. Für den Versand eines ausgegebenen
+Mit der gesonderten Freigabe für Ausstellung und Storno kannst du Claude
+ausdrücklich beauftragen, einen Rechnungsentwurf auszustellen oder eine
+geeignete Rechnung vollständig zu stornieren. Ein Storno erstattet kein Geld.
+Für den Versand eines ausgegebenen
 Belegs brauchst du einen eigenen Auftrag und die Versandfreigabe. Die
 Steuermeldung übermittelst du selbst in der App oder im zuständigen Portal.
 
@@ -66,6 +69,10 @@ Steuermeldung übermittelst du selbst in der App oder im zuständigen Portal.
 [E-Mail-Vorlagen](https://app.fin3000.com/company-settings/email-templates),
 wähle Firma, Belegart und Sprache, füge den Inhalt im HTML-Tab ein und prüfe
 die Vorschau. Die Testmail geht an dich. Speichere die Vorlage in der App.
+
+## Weitere Integrationen
+
+[Cursor](https://github.com/Fin3000/fin3000-cursor) · [Google Antigravity](https://github.com/Fin3000/fin3000-antigravity) · [Gemini CLI](https://github.com/Fin3000/fin3000-gemini) · [VS Code und Copilot](https://github.com/Fin3000/fin3000-vscode) · [n8n und Make](https://github.com/Fin3000/fin3000-automation)
 
 ## Aktualisieren
 

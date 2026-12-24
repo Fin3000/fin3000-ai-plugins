@@ -89,7 +89,10 @@ Verfügbarkeit und Route. Dort `name` und `arguments` an `read_fin3000` oder
 
 ## Wo die App übernimmt
 
-Verkaufsentwürfe in der App finalisieren. Ausgegebene Belege und ausgewählte
+Für eine ausdrücklich beauftragte Ausstellung oder ein vollständiges Storno
+einer Rechnung prüfe das gesonderte Recht `invoice_lifecycle` und nutze
+`fin3000-rechnungen`. Fehlt die Aktion, verweise auf den Beleg in der App.
+Ausgegebene Belege und ausgewählte
 Dateien können mit Versandrecht und ausdrücklichem Auftrag per MCP verschickt
 werden. Zahlungen auslösen, Steuererklärungen übermitteln, Festschreiben,
 Bankzugänge und SMTP einrichten bleiben beim Nutzer. Gebuchtes über die

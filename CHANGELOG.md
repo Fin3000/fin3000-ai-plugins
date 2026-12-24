@@ -4,7 +4,8 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
-- Die gemeinsame Paketversion steigt für die aktualisierte Funktionsbeschreibung im ChatGPT-Verzeichnis auf 1.6.2. Die Claude-Anleitungen und die MCP-Verbindung bleiben unverändert.
+- Die gemeinsame Paketversion steigt für die aktualisierte Funktionsbeschreibung im ChatGPT-Verzeichnis auf 1.6.2. Die MCP-Verbindung bleibt unverändert.
+- Einstieg und Rechnungsanleitung erklären die separate Freigabe zum Ausstellen und Stornieren von Rechnungen. Die README verlinkt die fünf weiteren Integrationen.
 
 ## [1.6.1] - 2026-12-23
 
