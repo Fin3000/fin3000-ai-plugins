@@ -4,6 +4,8 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+- Die Beschreibung zeigt, wie ein KI-Agent über MCP Belege zuordnet, nach DATEV bucht und die Umsatzsteuer-Voranmeldung für den ELSTER-Versand vorbereitet.
+
 - Plugin und Katalog beschreiben Rechnungen und Buchhaltung für Unternehmen jeder Größe in Deutschland auf Deutsch.
 
 - Die gemeinsame Paketversion steigt für die aktualisierte Funktionsbeschreibung im ChatGPT-Verzeichnis auf 1.6.2. Die MCP-Verbindung bleibt unverändert.
