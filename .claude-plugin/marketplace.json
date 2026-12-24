@@ -1,6 +1,6 @@
 {
   "name": "fin3000-plugins",
-  "description": "Rechnungen schreiben und Buchhaltung erledigen – für Selbstständige und Unternehmen jeder Größe in Deutschland. Mit Fin3000 für Claude kannst du Belege buchen, Zahlungen abgleichen und die Buchhaltung für deine Steuerkanzlei exportieren.",
+  "description": "Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland. Buchhaltung selber machen lassen. Verbinde Claude per MCP und lass deinen KI-Agenten nach DATEV buchen.",
   "owner": {
     "name": "Ideal3000 GmbH",
     "url": "https://fin3000.com"
@@ -9,7 +9,7 @@
     {
       "name": "fin3000",
       "source": "./",
-      "description": "Rechnungen schreiben und Buchhaltung erledigen – für Selbstständige und Unternehmen jeder Größe in Deutschland. Mit Fin3000 buchst du in Claude Code nach dem DATEV-Kontenrahmen SKR03 oder SKR04, gleichst Zahlungen ab und erstellst den DATEV-Export.",
+      "description": "Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland. Buchhaltung selber machen lassen. Verbinde Claude Code per MCP mit Fin3000. Dein KI-Agent schreibt Rechnungen, ordnet Belege zu und bucht nach DATEV. Er bereitet deine Umsatzsteuer-Voranmeldung für den ELSTER-Versand vor. Für Selbstständige und Unternehmen jeder Größe.",
       "category": "Finance",
       "tags": [
         "buchhaltung",

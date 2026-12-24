@@ -1,16 +1,24 @@
 # Fin3000 für Claude
 
-Rechnungen schreiben und Buchhaltung erledigen – für Selbstständige und Unternehmen jeder Größe in Deutschland. Mit Fin3000 buchst du in Claude Code nach dem DATEV-Kontenrahmen SKR03 oder SKR04, gleichst Zahlungen ab und erstellst den DATEV-Export.
+**Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland.**
 
-Sag einfach „Mach meine Buchhaltung für Oktober“: Claude ordnet Belege den
-Kontobewegungen zu, schlägt die Kontierung nach SKR03 oder SKR04 vor und
-bucht in den Bereichen, die du freigegeben hast. Offene Posten, überfällige
-Kunden, BWA und UStVA-Status hast du mit einer Frage im Blick,
-Rechnungsentwürfe entstehen in Sekunden. Du legst fest, welche Bereiche
-Claude ändern darf, und kannst jederzeit zuerst eine Vorschau verlangen. Mit der
-Versandfreigabe kannst du ausgegebene Verkaufsbelege und Dateien an eine
-Empfängeradresse schicken. Zahlungen und Steuerübermittlung bleiben bei dir. Mehrere Firmen bleiben sauber
-getrennt, und der DATEV-Export für deine Steuerkanzlei ist eingebaut.
+**Buchhaltung selber machen lassen.**
+
+Für Selbstständige und Unternehmen jeder Größe.
+
+Verbinde Claude Code per MCP mit Fin3000 und gib deinem KI-Agenten einen Auftrag.
+
+> Mach meine Buchhaltung für November. Zeig mir, welche Belege noch fehlen.
+
+Dein KI-Agent ordnet Belege zu, gleicht Zahlungen ab und bucht nach DATEV
+mit dem Kontenrahmen SKR03 oder SKR04. Er kann Rechnungen schreiben und
+deine Umsatzsteuer-Voranmeldung für den ELSTER-Versand vorbereiten.
+Du legst fest, was er tun darf. Die Meldung sendest du selbst in Fin3000 ab.
+
+Frage Claude nach offenen Posten oder vergleiche deine BWA mit dem Vorjahr.
+Du kannst vor Änderungen eine Vorschau verlangen. Für den E-Mail-Versand
+ausgestellter Rechnungen brauchst du eine eigene Freigabe. Überweisungen
+löst du selbst aus. Die Daten deiner Firmen bleiben getrennt.
 
 ## Schnellstart
 
