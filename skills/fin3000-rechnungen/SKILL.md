@@ -1,6 +1,6 @@
 ---
 name: fin3000-rechnungen
-description: "Erstelle in Fin3000 Entwürfe für Angebote, Auftragsbestätigungen, Lieferscheine, Abschlags-, Teil- und Schlussrechnungen, Rechnungen (auch § 25a) und Gutschriften. Prüfe offene Kundenrechnungen, versende einen ausgegebenen Beleg per E-Mail oder lege Produkte und Dienstleistungen an und ändere sie."
+description: "Erstelle in Fin3000 Entwürfe für Angebote, Auftragsbestätigungen, Lieferscheine, Abschlags-, Teil- und Schlussrechnungen, Rechnungen (auch § 25a) und Gutschriften. Prüfe offene Kundenrechnungen, bearbeite Entwürfe, stelle Rechnungen aus oder storniere sie vollständig, versende einen ausgegebenen Beleg per E-Mail oder lege Produkte und Dienstleistungen an und ändere sie."
 ---
 
 # Verkaufsbeleg erstellen, prüfen oder versenden
@@ -76,9 +76,30 @@ Stammdatenänderungen gemeinsam zeigen. Erst nach einem Ja identisch mit
 Vorschau. Bei Antwortverlust denselben Auftrag mit gleicher ID wiederaufnehmen.
 
 Nach bestätigtem Erfolg Belegart, Firma, Entwurfsstatus und Link nennen.
-Im MCP-Ablauf zum Finalisieren in die App führen. Bei einer automatischen
+Bei einer automatischen
 Shop-Anbindung prüfe mit `fin3000-integrationen`, ob die REST-Aufrufe
 für Finalisierung und Versand bereits verfügbar und freigegeben sind. Aus einem Entwurfsauftrag folgt kein Versandauftrag.
+
+## Rechnungsentwurf ändern, Rechnung ausstellen oder stornieren
+
+Lies die Rechnung zuerst mit `get_sales_document`. Prüfe Firma, Kunde,
+Betrag und Status. Verwende `id` als `invoice_id`, die gelesene
+`business_unit_id` und `revision` als `expected_revision`. Bei einem
+Versionskonflikt neu lesen und Änderungen prüfen. Für jeden neuen Auftrag
+eine eigene `request_id` verwenden. Die Vorschau- und Bestätigungsregeln
+oben gelten auch hier.
+
+- Mit `update_invoice_draft` nur die gewünschten Felder in `changes`
+  ändern. Bestehende Positionen über ihre gelesene ID auswählen.
+- Ausstellung und Storno brauchen jeweils einen ausdrücklichen Auftrag
+  und das gesonderte Recht `invoice_lifecycle`. Fehlt die Aktion, den
+  Beleg in der App verlinken.
+- `finalize_invoice` stellt die Rechnung verbindlich aus. Erst nach
+  `executed=true` die vergebene Nummer nennen. Versand separat behandeln.
+- Vor `cancel_invoice` die `cancellation_warning` prüfen und einen
+  vorhandenen Hinweis vor der Ausführung zeigen. Ein Vollstorno erzeugt
+  einen Gegenbeleg. Es erstattet keine Zahlungen und hebt Gutschriften
+  nicht auf. Bei einer Teilkorrektur kein Vollstorno ausführen.
 
 ## Ausgegebenen Beleg per E-Mail versenden
 
@@ -159,7 +180,7 @@ Nachher. Nach dem Ja identisch mit `confirmation_token` wiederholen. Bei
 - Zeige die §25a-Zeile der Vorschau und gib Hinweise (`advisories`) in eigenen
   Worten als Hinweis weiter, nicht als Fehler und nicht als Pflichtfrage.
   Einkauf, Marge und interne Umsatzsteuer stehen nicht auf der Kundenrechnung.
-  MCP finalisiert nicht.
+  Ein Entwurfsauftrag umfasst keine Ausstellung.
 - Beispiel: „Kommode, 150 €, §25a“ → `items=[{"title": "Kommode, Eiche, gebraucht",
   "unit_price": "150.00", "tax_scheme": "MARGIN_25A"}]`. Bei gewünschter Vorschau `execution_mode=manual` setzen.
 - Nicht enthalten (Fin3000 meldet es): Gesamtdifferenz, Sonderankäufe nach §25a
