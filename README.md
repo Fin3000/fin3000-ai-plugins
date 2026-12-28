@@ -1,19 +1,19 @@
-# Fin3000 für Claude
+# Fin3000.com für Claude
 
-**Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland.**
+**Fin3000.com – die AI-First-Buchhaltungslösung aus Deutschland.**
 
 **Buchhaltung selber machen lassen.**
 
 Für Selbstständige und Unternehmen jeder Größe.
 
-Verbinde Claude Code per MCP mit Fin3000 und gib deinem KI-Agenten einen Auftrag.
+Verbinde Claude Code per MCP mit Fin3000.com und gib deinem KI-Agenten einen Auftrag.
 
 > Mach meine Buchhaltung für November. Zeig mir, welche Belege noch fehlen.
 
 Dein KI-Agent ordnet Belege zu, gleicht Zahlungen ab und bucht nach DATEV
 mit dem Kontenrahmen SKR03 oder SKR04. Er kann Rechnungen schreiben und
 deine Umsatzsteuer-Voranmeldung für den ELSTER-Versand vorbereiten.
-Du legst fest, was er tun darf. Die Meldung sendest du selbst in Fin3000 ab.
+Du legst fest, was er tun darf. Die Meldung sendest du selbst in Fin3000.com ab.
 
 Frage Claude nach offenen Posten oder vergleiche deine BWA mit dem Vorjahr.
 Du kannst vor Änderungen eine Vorschau verlangen. Für den E-Mail-Versand
@@ -22,13 +22,13 @@ löst du selbst aus. Die Daten deiner Firmen bleiben getrennt.
 
 ## Schnellstart
 
-**Voraussetzungen:** ein Fin3000-Konto, du bist dort Admin, und der
+**Voraussetzungen:** ein Konto bei Fin3000.com, du bist dort Admin, und der
 KI-Assistent ist unter Einstellungen → Funktionen eingeschaltet
 (<https://app.fin3000.com/features>).
 
 **claude.ai und Claude Desktop (Connector):** Einstellungen → Connectors →
 benutzerdefinierten Connector hinzufügen → URL `https://api.fin3000.com/mcp`
-→ Verbinden. Fin3000 öffnet die Anmeldung und die Freigabe.
+→ Verbinden. Fin3000.com öffnet die Anmeldung und die Freigabe.
 
 **Claude Code (dieses Plugin):**
 
@@ -37,11 +37,11 @@ claude plugin marketplace add Fin3000/fin3000-ai-plugins
 claude plugin install fin3000@fin3000-plugins
 ```
 
-Danach `/reload-plugins`. Beim ersten Fin3000-Aufruf öffnet sich die
+Danach `/reload-plugins`. Beim ersten Aufruf von Fin3000.com öffnet sich die
 Anmeldung; erscheint sie nicht, `/mcp` → `fin3000` → Authenticate.
 
 **Erste Frage:** „Welche Kundenrechnungen sind überfällig?“ Claude antwortet
-mit Kunde, Betrag, Fälligkeit und einem Link in deine Fin3000-Daten.
+mit Kunde, Betrag, Fälligkeit und einem Link zu deinen Daten in Fin3000.com.
 
 ## Die zwölf Skills
 
@@ -88,7 +88,7 @@ claude plugin marketplace update fin3000-plugins
 claude plugin update fin3000@fin3000-plugins
 ```
 
-Danach `/reload-plugins`. Die bestehende Fin3000-Verbindung bleibt erhalten.
+Danach `/reload-plugins`. Die Verbindung zu Fin3000.com bleibt erhalten.
 
 ## Entfernen
 
@@ -96,13 +96,13 @@ Danach `/reload-plugins`. Die bestehende Fin3000-Verbindung bleibt erhalten.
 claude plugin uninstall fin3000@fin3000-plugins
 ```
 
-Trenne die Verbindung zusätzlich in Fin3000 unter Sicherheit
+Trenne die Verbindung zusätzlich in Fin3000.com unter Sicherheit
 (<https://app.fin3000.com/security>), damit kein Zugriff bestehen bleibt.
 
 ## Zahlen und Belege prüfen
 
 Du kannst in eigenen Worten fragen, etwa „Reicht der Kartenbon als Nachweis?“.
-Der Assistent lädt über das verbundene Fin3000-MCP die passende von 148
+Der Assistent lädt über den MCP-Server von Fin3000.com die passende von 148
 Prüfhilfen. 63 betreffen Belege, Berichte, Zahlungen und Umsatzsteuer.
 67 helfen dir, eine Frage mit Belegen für die Beratung vorzubereiten.
 18 helfen bei Lohnfragen anhand anonymisierter Angaben.
@@ -134,7 +134,7 @@ lädt dafür keine Inhalte von GitHub nach.
 ## Hinweise zur Pflege
 
 Das Plugin umfasst zwölf Anleitungen. Es verbindet sich über OAuth mit
-`https://api.fin3000.com/mcp`. Der Server liegt im Fin3000-Backend unter
+`https://api.fin3000.com/mcp`. Der Server liegt im Backend von Fin3000.com unter
 `src/mcp_server`.
 
 ### Verzeichnisstruktur
@@ -150,4 +150,4 @@ skills/fin3000-finanzberichte/references/steuerpruefung/  Auszüge und Quellen
 ### Paket erstellen und prüfen
 
 Dieses Repository enthält Anleitungen, Lizenzen, Metadaten und Symbole.
-Die Werkzeuge für Paketbau, Prüfung und Einreichung liegen im Fin3000-Backend.
+Die Werkzeuge für Paketbau, Prüfung und Einreichung liegen im Backend von Fin3000.com.
