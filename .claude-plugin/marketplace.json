@@ -1,6 +1,6 @@
 {
   "name": "fin3000-plugins",
-  "description": "Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland. Buchhaltung selber machen lassen. Verbinde Claude per MCP und lass deinen KI-Agenten nach DATEV buchen.",
+  "description": "Fin3000.com – die AI-First-Buchhaltungslösung aus Deutschland. Buchhaltung selber machen lassen. Verbinde Claude per MCP und lass deinen KI-Agenten nach DATEV buchen.",
   "owner": {
     "name": "Ideal3000 GmbH",
     "url": "https://fin3000.com"
@@ -9,7 +9,7 @@
     {
       "name": "fin3000",
       "source": "./",
-      "description": "Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland. Buchhaltung selber machen lassen. Verbinde Claude Code per MCP mit Fin3000. Dein KI-Agent schreibt Rechnungen, ordnet Belege zu und bucht nach DATEV. Er bereitet deine Umsatzsteuer-Voranmeldung für den ELSTER-Versand vor. Für Selbstständige und Unternehmen jeder Größe.",
+      "description": "Fin3000.com – die AI-First-Buchhaltungslösung aus Deutschland. Buchhaltung selber machen lassen. Verbinde Claude Code per MCP mit Fin3000.com. Dein KI-Agent schreibt Rechnungen, ordnet Belege zu und bucht nach DATEV. Er bereitet deine Umsatzsteuer-Voranmeldung für den ELSTER-Versand vor. Für Selbstständige und Unternehmen jeder Größe.",
       "category": "Finance",
       "tags": [
         "buchhaltung",
