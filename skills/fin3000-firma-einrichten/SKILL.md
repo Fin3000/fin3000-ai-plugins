@@ -69,8 +69,14 @@ bei diesem Versand die HTML-Vorlage durch Text. Für das gespeicherte Layout
   Bei einer Einzeländerung nur dafür fehlende Angaben erfragen.
 - Firmendaten, Adresse, Kontakt und Rechnungskonto nach dem gelieferten
   `options.setup_schema` bearbeiten. `payment_account` ist die Bankverbindung
-  auf Rechnungen. Eine Bankanbindung, SMTP, ELSTER-Zertifikat und Abo richtet
-  der Inhaber in der App ein. Keine Zugangsdaten oder Steuerkennungen erfragen.
+  auf Rechnungen. Bankanbindung, SMTP und Abo richtet der Inhaber in der
+  App ein. Keine Zugangsdaten oder Steuerkennungen erfragen.
+- Das ELSTER-Zertifikat lädt der Inhaber in der App hoch und hinterlegt dort
+  die PIN. Jede Firma braucht eine eigene Freigabe für das Zertifikat und
+  kann einen eigenen Standard wählen. Mit `check_elster_certificates` für
+  die gewählte `business_unit_id` nachsehen. Für Freigabe, Entzug oder
+  Standardwechsel mit Vorschau und ausdrücklicher Zustimmung den Ablauf in
+  `fin3000-steuererklaerungen` nutzen.
 - Steuerliche Entscheidungen wie `vat_regime` nie ableiten. Bei ausdrücklich
   gewählter Soll- oder Istversteuerung das Wirksamkeitsdatum
   `vat_calculation_method_effective_from` beachten. Für Steuerfragen den

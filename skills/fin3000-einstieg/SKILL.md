@@ -36,6 +36,11 @@ Auf älteren Servern die bisherigen Arbeitsabläufe verwenden.
 - „Öffne meine offenen Rechnungen“ verlangt einen Link. Aus
   `get_context(workflow="list_links")` die App-Adresse und erlaubten Filter
   übernehmen. Keine Kundendaten suchen, wenn der Listenlink ausreicht.
+- „Öffne genau diese Zahlungen“ bezieht sich auf bereits gefundene Umsätze.
+  `get_context` mit `workflow="list_links"` und `transaction_ids` (1–50 UUIDs)
+  aufrufen. Dabei `business_unit_id` und `for_date` weglassen. Die gelieferte
+  `list_url` verwenden. Bei mehr Treffern mehrere Links mit jeweils höchstens
+  50 Zahlungen anbieten. Dafür weder Arbeitsmappe noch Buchungsvorschlag anlegen.
 - Für einen konkreten Auftrag den passenden Skill nutzen. Bereits gelesene
   IDs wiederverwenden. Bei mehreren passenden Firmen klären, welche gemeint
   ist. Nur auf Wunsch mehrere Firmen zusammenfassen.
@@ -53,6 +58,7 @@ Auf älteren Servern die bisherigen Arbeitsabläufe verwenden.
 | „Ordne diesen Beleg zu“, „Leite die gespeicherte Datei weiter“ | `fin3000-belege` |
 | „Gestalte das E-Mail-Layout“, „Zeig mein Rechnungs-PDF“, „Ändere den Absender“ | `fin3000-firma-einrichten` |
 | „Prüfe Reverse Charge“, „Bereite OSS vor“, „Mach die UStVA fertig“, „Welche Abgaben stehen an?“ | `fin3000-steuererklaerungen` |
+| „Bereite die Anlage EÜR vor“, „Welches ELSTER-Zertifikat ist für diese Firma freigegeben?“, „Setze es als Standard“ | `fin3000-steuererklaerungen` |
 
 ## Was ein Auftrag auslöst
 
@@ -70,6 +76,8 @@ Auf älteren Servern die bisherigen Arbeitsabläufe verwenden.
    `confirmation_token` wiederholen. Die ursprüngliche Bitte ersetzt dieses
    Ja nicht. Änderungen erfordern eine neue Vorschau. Korrekturen und die
    einzelnen UStVA-Assistentenschritte haben eigene Freigaberegeln.
+   Änderungen an ELSTER-Freigaben und Standardzertifikaten brauchen auch
+   im Direktmodus eine ausdrücklich bestätigte Vorschau je Firma und Aktion.
 4. **Dauerwirkung.** Ein Standardkonto kann über alle Firmen hinweg auch für
    ältere offene Zahlungen automatische Buchungen, Rechnungsbestätigungen
    und Zahlungsausgleiche ermöglichen, auch nach Bankabrufen. Vorher
@@ -140,9 +148,9 @@ Gespräch, keine Kennnummern oder Zugangsdaten.
 
 ## Wenn etwas nicht klappt
 
-- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, Fin3000 im
-  Host neu zu verbinden (in Claude „Verbinden“ bzw. `/mcp` → Authenticate, in
-  ChatGPT unter Apps). Nichts raten, nichts aus alten Antworten übernehmen.
+- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, die
+  Verbindung zu Fin3000 zu erneuern. Nichts raten, nichts aus alten
+  Antworten übernehmen.
 - **Werkzeug fehlt in der Liste:** Zugriffsstufe oder Rolle erlauben es nicht,
   oder Server bzw. Plugin sind älter als dieser Skill. `get_capabilities`
   zeigt den Grund. Kein anderes Schreibwerkzeug als Ersatz verwenden.

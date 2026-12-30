@@ -4,14 +4,20 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-30
+
+Skills auf den Stand von Fin3000 v0.77.0 gebracht.
+
+- Vor der Abgabe prüft der Assistent das ELSTER-Zertifikat für alle beteiligten Firmen und nennt Ablaufdatum und Versandhindernisse.
+- Je Firma lässt sich eine Freigabe erteilen oder entziehen und ein Standardzertifikat wählen. Jede Änderung erfordert eine Vorschau und ausdrückliche Zustimmung. Den Versand übernimmt der Nutzer in der App.
+- Der Assistent bereitet auf Wunsch die EÜR mit Anlagenverzeichnis vor.
+- Für EÜR und Umsatzsteuer-Jahreserklärung zeigt er offene Punkte und auf Wunsch den geprüften PDF-Entwurf.
+- In der Anlagenverwaltung lassen sich Elektrofahrzeuge und Plug-in-Hybride kennzeichnen.
+- Ein Link öffnet bis zu 50 ausgewählte Zahlungen direkt in der Transaktionsliste.
+- Einstieg und Rechnungsanleitung erklären die separate Freigabe zum Ausstellen und Stornieren von Rechnungen. Die README verlinkt fünf weitere Integrationen.
 - Anzeigename, Beschreibung und Anleitung verwenden den Markennamen Fin3000.com.
-
-- Die Beschreibung zeigt, wie ein KI-Agent über MCP Belege zuordnet, nach DATEV bucht und die Umsatzsteuer-Voranmeldung für den ELSTER-Versand vorbereitet.
-
-- Plugin und Katalog beschreiben Rechnungen und Buchhaltung für Unternehmen jeder Größe in Deutschland auf Deutsch.
-
-- Die gemeinsame Paketversion steigt für die aktualisierte Funktionsbeschreibung im ChatGPT-Verzeichnis auf 1.6.2. Die MCP-Verbindung bleibt unverändert.
-- Einstieg und Rechnungsanleitung erklären die separate Freigabe zum Ausstellen und Stornieren von Rechnungen. Die README verlinkt die fünf weiteren Integrationen.
+- Plugin und Katalog erklären auf Deutsch, wie Unternehmen jeder Größe in Deutschland Rechnungen und Buchhaltung erledigen.
+- Die Beschreibung im ChatGPT-Verzeichnis zeigt, wie der Assistent Belege zuordnet, nach DATEV bucht und die Umsatzsteuer-Voranmeldung für ELSTER vorbereitet. Die MCP-Verbindung bleibt unverändert.
 
 ## [1.6.1] - 2026-12-23
 
