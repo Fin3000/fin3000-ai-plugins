@@ -1,6 +1,6 @@
 ---
 name: fin3000-steuererklaerungen
-description: "Prüfe in Fin3000 Abgaben, Reverse Charge, OSS, ZM, UStVA-Status und Abgabereife. Führe eine ausdrücklich beauftragte UStVA-Vorbereitung aus, setze einen Lauf fort oder führe durch Jahreserklärungen und Jahreswechsel. Die Übermittlung bleibt beim Nutzer."
+description: "Prüfe in Fin3000 Abgabereife, Reverse Charge, OSS, ZM, UStVA-Status und ELSTER-Zertifikate. Verwalte Freigaben und Standardzertifikate je Firma. Bereite UStVA, EÜR und Jahreserklärungen auf Auftrag vor, setze einen Lauf fort oder führe durch den Jahreswechsel. Die Übermittlung bleibt beim Nutzer."
 ---
 
 # Abgaben ans Finanzamt vorbereiten
@@ -38,7 +38,8 @@ dort erneut prüfen, wo sie den Befund beeinflussen.
   und sendet nichts. Behaupte nie, etwas sei gesendet oder angenommen, solange
   `get_vat_return_status` es nicht meldet.
 - **Einzelschritte im Steuerassistenten.** `configure_vat_filing`,
-  `prepare_vat_filing` und `validate_vat_filing` verlangen jeweils ihre eigene
+  `prepare_vat_filing`, `validate_vat_filing`, `prepare_income_tax_return` und
+  `validate_income_tax_return` verlangen jeweils ihre eigene
   Vorschau und ein ausdrückliches Ja vor der Wiederholung mit
   `confirmation_token`. Buchungsfreigaben ersetzen diese Bestätigung nicht.
   Der Gesamtlauf `complete_ustva` und `save_tax_report` folgen dagegen dem
@@ -64,16 +65,51 @@ dort erneut prüfen, wo sie den Befund beeinflussen.
 - Die erste Bitte („Mach meine Voranmeldung“) ist keine Bestätigung einer
   späteren Vorschau.
 
+## ELSTER-Zertifikat je Firma prüfen und freigeben
+
+- „Welches Zertifikat kann ich nutzen?“ Mit der Verbindung des Kontoinhabers
+  `check_elster_certificates` für die gewählte `business_unit_id` lesen,
+  bei bekanntem Verfahren mit `procedure`. Nenne je Zertifikat Name,
+  Firmenfreigabe (`assigned`), Standard (`is_default`), Gültigkeit und
+  Ablaufdatum (`valid_from`, `valid_until`) sowie Hindernisse aus `code` und `message`.
+  Testzertifikate (`test_only`) für die Abgabe ausschließen. Zertifikatsdatei
+  und PIN gehören nur in die App (`settings_url`), nie in den Chat.
+- **Vor der Abgabe** zusätzlich die `filing_id` der gespeicherten Meldung
+  mit der meldenden Firma übergeben (`mode=production`). So prüft Fin3000
+  bei einer gemeinsamen Abgabe alle beteiligten Firmen. Für ein bestimmtes
+  Zertifikat die gelieferte `certificate_id` mitgeben. Erkläre die gemeldeten
+  Hindernisse und, soweit vorhanden, `filing_readiness`. Der Firmenstandard
+  allein belegt keine Abgabereife.
+- **Nur auf Wunsch ändern.** `change_elster_assignment` für genau eine
+  `business_unit_id` und `certificate_id` zuerst ohne Token aufrufen.
+  `action=grant` erteilt die Freigabe, `action=remove` entzieht sie der Firma.
+  `action=default` macht ein bereits freigegebenes Zertifikat zum Standard
+  dieser Firma. Freigabe und Standard sind getrennte Änderungen.
+- Zeige für jede Änderung aus `action_preview` Firma, Zertifikat, Aktion
+  und bisherigen Standard (`previous_default`). Auch im Direktmodus erst
+  nach ausdrücklicher Zustimmung zur Vorschau denselben Aufruf unverändert
+  mit `confirmation_token` wiederholen. Bei geänderten Angaben oder Ablauf
+  eine neue Vorschau holen und bestätigen lassen. Bei `executed=true` die
+  Zuordnung mit `check_elster_certificates` nachlesen.
+  Weder Prüfung noch Firmenfreigabe übermitteln eine Meldung.
+
 ## Status, Prüfung oder UStVA-Gesamtlauf?
 
 - „Ist die Voranmeldung schon raus?“ Nur `get_vat_return_status` für den
   gewünschten Zeitraum oder die vorhandene `filing_id` lesen. Der allgemeine
   Status gilt kontoweit. „Wie weit ist der Lauf?“ fragt nach dem Jobstatus.
-- „Kann ich abgeben?“ bleibt lesend. Über `get_vat_filing_context` die
-  betroffenen Firmen und Teilzeiträume klären. Für eine gespeicherte Meldung
-  `get_vat_return_status` mit `filing_id` und `check_readiness=true` nutzen.
-  Die aktuellen Hindernisse erklären. Keinen Lauf, keine Buchung und keine
-  lokale Prüfung allein wegen dieser Frage starten.
+- „Kann ich abgeben?“ bleibt lesend. Bei der Umsatzsteuer mit
+  `get_vat_filing_context` Firmen und Teilzeiträume klären. Für eine
+  gespeicherte UStVA, EÜR oder Umsatzsteuer-Jahreserklärung
+  `get_vat_return_status` mit `filing_id` und `check_readiness=true` lesen.
+  Das ELSTER-Zertifikat wie oben für die Meldung prüfen. Keinen Lauf, keine
+  Buchung und keine lokale Prüfung allein wegen dieser Frage starten.
+- Bei EÜR und Umsatzsteuer-Jahreserklärung unter `annual` die Hindernisse
+  für Prüfung und Versand (`blockers`, `send_blockers`) getrennt erklären.
+  Bei Bedarf die Werte aus `annual.calculation.raw_amounts` heranziehen. Für den
+  geprüften PDF-Entwurf derselben Jahreserklärung `get_vat_return_status`
+  mit `filing_id` und `include_preview=true` nutzen. Nur den gelieferten
+  Prüfdruck (`pdf_uri`) zeigen. Er ist kein Versandnachweis.
 - „Mach die UStVA für September 2026 fertig“ ist ein Ausführungsauftrag.
   Der Gesamtlauf kann Belege zuordnen, zulässige Buchungen und fehlende
   Kreditorennummern ergänzen, den Entwurf speichern und lokal prüfen. Bei
@@ -109,9 +145,10 @@ dort erneut prüfen, wo sie den Befund beeinflussen.
    Die Fortsetzung eines gestoppten Laufs verwendet `previous_job_id`,
    dieselbe Firma bzw. Gruppe und Periode sowie eine **neue** `request_id`.
    Eine unveränderte Wiederholung behält dagegen die bisherige ID.
-6. Bei `completed` tatsächliche Auswirkungen, Hinweise, `filing_status` und
-   Entwurfslink nennen. Die Übermittlung erfolgt gesondert in der App.
-   Keinen zweiten Entwurf oder Prüflauf als automatischen Folgeschritt anlegen.
+6. Bei `completed` tatsächliche Auswirkungen, Hinweise und `filing_status`
+   nennen. Vor der Abgabe mit der gelieferten `filing_id` das ELSTER-Zertifikat
+   prüfen und den Entwurfslink zum Senden in der App geben. Keinen zweiten
+   Entwurf oder Prüflauf als automatischen Folgeschritt anlegen.
 
 ## Reverse Charge und OSS prüfen
 
@@ -172,8 +209,9 @@ in der App. Bei einer Nullmeldung die Erklärung direkt im Portal bearbeiten.
 | OSS (One-Stop-Shop) | teilnehmende Firmen mit erfassten EU-Privatverkäufen | je Kalenderquartal | ja, Abgabe im BZSt-Portal |
 | Zusammenfassende Meldung | wer steuerfrei an Unternehmen in anderen EU-Ländern liefert oder leistet | nach dem Quartal, teils monatlich | ja |
 | Umsatzsteuer-Jahreserklärung | Firmen, die Umsatzsteuer berechnen | für das Vorjahr | ja |
-| EÜR (Einnahmenüberschussrechnung) | Einzelunternehmen und GbR ohne Bilanz | für das Vorjahr | nur in der App |
+| EÜR (Einnahmenüberschussrechnung) | Einzelunternehmen und GbR ohne Bilanz | für das Vorjahr | ja, mit Anlage AVEÜR |
 | Gewerbesteuererklärung | gewerbliche Einzelunternehmen und GbR, GmbH und UG, nicht Freiberufler | für das Vorjahr | nur in der App |
+| Persönliche Einkommensteuererklärung | der Kontoinhaber selbst, Einzelveranlagung | derzeit für 2025 | teilweise, persönliche Angaben in der App |
 | Körperschaftsteuererklärung | GmbH und UG | für das Vorjahr | nur in der App (derzeit für 2025) |
 | Gewerbesteuer-Zerlegung | wer Betriebsstätten in mehreren Gemeinden hat oder umgezogen ist | für das Vorjahr | nur in der App |
 | Feststellungserklärung | GbR | für das Vorjahr | nur in der App |
@@ -199,11 +237,9 @@ Erklärungen für den Nutzer:
   Umsatz im Vorjahr und 100.000 € im laufenden Jahr (bis 2024: 22.000 € und
   50.000 €). Das Ergebnis ist ein Vorschlag; die Entscheidung trifft der Nutzer.
 - **Nur in der App:** Körperschaft- und Gewerbesteuererklärung einer GmbH oder
-  UG bereitet Fin3000 derzeit für das Jahr 2025 vor; die eigene
-  Einkommensteuererklärung des Kontoinhabers hat einen eigenen Bereich unter
-  Finanzamt. Über diese Verbindung gibt es dafür kein Werkzeug; nur den Status
-  mit `get_vat_return_status` (`procedure=corporation_tax` bzw. `trade_tax`)
-  lesen.
+  UG bereitet Fin3000 derzeit für das Jahr 2025 vor. Über diese Verbindung gibt
+  es dafür kein Werkzeug; nur den Status mit `get_vat_return_status`
+  (`procedure=corporation_tax` bzw. `trade_tax`) lesen.
 - **Nicht in Fin3000:** die Feststellung anderer Personengesellschaften als der
   GbR und Jahre, die Fin3000 nicht anbietet. Das läuft direkt über ELSTER oder
   einen Steuerberater.
@@ -241,7 +277,57 @@ ausdrückliches Ja, dann identisch mit `confirmation_token`. Sollen Steuerangabe
 vorher geprüft werden, `execution_mode=manual` setzen. Das kann nur der
 Kontoinhaber mit Schreibzugriff. Danach `get_company_setup` neu lesen.
 
-## UStVA oder ZM in einzelnen Schritten vorbereiten
+## EÜR mit Anlagenverzeichnis (AVEÜR) vorbereiten
+
+1. Für eine reine Auswertung zu `fin3000-finanzberichte` wechseln. Für die
+   Erklärung Firma und Geschäftsjahr klären, Buchungen und Anlagenwerte
+   abgleichen. Mit `get_vat_return_status` (`procedure=euer`, `year`) prüfen,
+   ob es schon einen Entwurf für diese Firma gibt.
+2. Für den Entwurf `prepare_vat_filing` verwenden. In `intent` stehen
+   `procedure=euer`, genau eine Firma in `business_unit_ids`, `period_start`
+   und `period_end`. Kein `setup` und kein `get_vat_filing_context` für die EÜR.
+   Zum Aktualisieren die vorhandene `filing_id` in `intent` mitgeben.
+   Neben `intent` die Aktion `draft_action=update` setzen und die aktuelle
+   `input_revision` als `expected_revision` übernehmen.
+3. Ergänzungen in `filing_input` mit `procedure=euer` nur nach belegten
+   Angaben übernehmen, etwa die Zuordnung der Anlagen (`asset_groups`).
+   Fehlt die Vorjahres-EÜR, die Vorjahreswerte zu Schuldzinsen aus der alten
+   Erklärung erfragen. Bei regelmäßig wiederkehrenden Zahlungen um den
+   Jahreswechsel (22.12. bis 10.01., Zehn-Tage-Regel) entscheidet der Nutzer
+   die Jahreszuordnung in der App. Die Berechnung erfasst alle Zahlungen des Jahres.
+   Konten unter „Sonstiges“ fließen ohne zusätzliche Bestätigung ein.
+4. Firma, Geschäftsjahr, Beträge, offene Punkte und Wirkung der Vorschau
+   zeigen. Erst nach ausdrücklichem Ja identisch mit `confirmation_token`
+   wiederholen. Danach wie unten den Entwurf prüfen und in der App öffnen.
+
+## Persönliche Einkommensteuer 2025 vorbereiten
+
+Nur für den Kontoinhaber und seine Einzelveranlagung (`subject=self`,
+`year=2025`). Eine gemeinsame Veranlagung führt der Nutzer in der App. Melden
+die Werkzeuge fehlende Rechte, den Link zur App nennen. Kein Ersatz über
+andere Werkzeuge.
+
+1. `get_income_tax_return` zeigt den Stand, die geprüften EÜR-Gewinne, die
+   unterstützten Felder und die Schritte in der App. Private Beträge liefert es
+   nicht zurück. Einen vorhandenen Fall mit `case_id` und seiner `revision` als
+   `expected_revision` weiterführen, nie einen zweiten anlegen.
+2. `prepare_income_tax_return` übernimmt EÜR-Quellen mit `source_id` und
+   `revision` genau wie gelesen. Als `amounts` gehen nur ganze Euro aus Belegen,
+   die der Nutzer bestätigt: Basiskrankenversicherung (`private_basic_health`),
+   Pflegepflichtversicherung (`mandatory_nursing`), Erstattungen
+   (`insurance_refund`) und Kindergeld (`child_benefit`, nur mit einem schon in
+   der App angelegten Kind als `child_index`). Vorschau zeigen, auf ein
+   ausdrückliches Ja warten, dann identisch mit `confirmation_token` wiederholen.
+3. `validate_income_tax_return` stößt nach eigener Vorschau und Zustimmung die
+   lokale Prüfung an. Danach den Stand mit `get_income_tax_return` lesen. Eine
+   bestandene Prüfung ist keine Abgabe.
+
+Steuer-ID, Religion, Bankverbindung und Angaben zu Kindern nie im Chat
+erfragen. Der Nutzer trägt sie in der App unter Finanzamt → Einkommensteuer ein,
+wählt dort sein ELSTER-Zertifikat und sendet selbst. Keine Steuerlast und keine
+Erstattung ausrechnen oder versprechen.
+
+## Umsatzsteuer und ZM in einzelnen Schritten vorbereiten
 
 1. **Kontext und Firma.** `get_context`: Firmen, `allowed_tools`,
    `active_features` und `workflow_versions.vat_filing` (dieser Skill erwartet
@@ -253,9 +339,9 @@ Kontoinhaber mit Schreibzugriff. Danach `get_company_setup` neu lesen.
    `check_bookkeeping` mit `business_unit_id`, `date_from`, `date_to`; jedem
    `cursor` folgen, bei `check_stale` neu beginnen. `list_open_items` zeigt
    offene Rechnungen (Hinweis, kein Fehler); `get_financial_report` gibt einen
-   vorläufigen Überblick. Offene Befunde zuerst erledigen
-   (`fin3000-buchhaltung-vervollstaendigen`) oder dem Nutzer sagen, dass die
-   Abgabe dann unvollständig ist. Null Befunde beweisen keine Vollständigkeit.
+   vorläufigen Überblick. Erkläre, welche Befunde die Abgabe betreffen.
+   Für beauftragte Korrekturen `fin3000-buchhaltung-vervollstaendigen` nutzen.
+   Null Befunde beweisen keine Vollständigkeit.
    Quellenabdeckung mit `list_bookkeeping_sources` lesen; fehlende Belege mit
    `search_transactions` (`has_document=false`, alle Buchungszustände) für
    denselben Zeitraum auflisten und sagen, welche die Abgabe betreffen.
@@ -284,10 +370,10 @@ Kontoinhaber mit Schreibzugriff. Danach `get_company_setup` neu lesen.
    ob es für den Zeitraum schon einen Entwurf gibt; dann mit dessen
    `filing_id` weitermachen statt einen zweiten anzulegen (Fin3000 verhindert
    Doppelentwürfe nicht, und diese Verbindung kann keinen löschen).
-   `prepare_vat_filing` mit demselben `intent`. Nur bei der ersten
-   gemeinsamen Abgabe mehrerer Firmen (dieselbe Person oder Organschaft, vom
-   Nutzer bestätigt) die Einrichtung als `setup` im selben Aufruf mitgeben; eine
-   einzelne Firma braucht kein `setup`. Bei
+   `prepare_vat_filing` mit demselben `intent` aufrufen. Der Vorschlag in
+   `next_actions` liefert nur diesen Teil. Beim ersten gemeinsamen Entwurf
+   mehrerer Firmen das bestätigte `setup` im selben Aufruf ergänzen.
+   Eine einzelne Firma braucht kein `setup`. Bei
    `procedure=vat_extension` zusätzlich `filing_kind`: `duration_extension`
    (vierteljährlich) oder `special_advance` (monatlich). Der erste Aufruf ohne
    Token ist eine Vorschau: Firma, Zeitraum, `amounts`, `issues` und Wirkung
@@ -305,8 +391,6 @@ Kontoinhaber mit Schreibzugriff. Danach `get_company_setup` neu lesen.
    - Zusammenfassende Meldung: Empfänger kommen aus gespeicherten Rechnungen.
      Empfänger nur aus Buchungen oder Korrekturen fremder Meldungen in der App
      anlegen und mit `filing_id` fortsetzen.
-   - `preflight_blocked`: Befunde in Alltagssprache erklären und in Buchhaltung
-     oder App beheben lassen; nichts umgehen.
    - Nur Einrichtung oder eine datierte Änderung einer gemeinsamen Abgabe, ohne
      Entwurf, und nur auf ausdrücklichen Wunsch: `configure_vat_filing` mit
      `setup` (gleiche Quelle mit `source_ref`, `source_fingerprint`,
@@ -316,51 +400,52 @@ Kontoinhaber mit Schreibzugriff. Danach `get_company_setup` neu lesen.
      ausdrücklicher Bestätigung des Nutzers (`acknowledge_corrections`). Braucht
      den Kontoinhaber und ein eingetragenes Finanzamt. Für den ersten Entwurf
      genügt `setup` in `prepare_vat_filing`; keine zusätzliche Einrichtungskette.
-6. **Lokal prüfen.** `validate_vat_filing` mit `filing_id` und
-   `expected_revision` (aus `next_actions` der Antwort): Vorschau, ausdrückliches
-   Ja, dann identisch mit Token. Das sendet nichts; `queued` heißt nur
-   „eingereiht“. Danach nur noch `get_vat_return_status` abfragen, die Prüfung
-   nicht erneut anstoßen; eine neue Prüfung braucht eine neue Vorschau und ein
-   neues Ja. Bei unklarem Ausgang nicht neu anstoßen, sondern den Status
-   lesen. Abgelaufene oder widerrufene Anmeldung: neue Anfrage nach neuer
-   Anmeldung.
-7. **Status lesen.** `get_vat_return_status` mit `filing_id`. `queued` und
-   `validated` sind noch nicht angenommen. Nach einer steuerlich relevanten
-   Buchungsänderung mit `filing_id` und `check_readiness=true` die aktuelle
-   Abgabebereitschaft (Buchhaltung, Zertifikat, Prüfung) lesen; eine frühere
-   Prüfung oder eine leere Befundliste allein beweist sie nicht. Bei `submission_unknown` nichts neu
-   senden lassen, sondern in der App klären.
-8. **Zum Senden in die App.** Den Link aus `next_actions` (`open_app`) oder
-   `filing.native_url` geben, sonst „in Fin3000 unter Buchhaltung → Finanzamt“.
-   Dort prüft der Nutzer und sendet mit seinem ELSTER-Zertifikat. Danach
-   `get_vat_return_status` erneut lesen.
 
-Rechte und Fehler: Entwürfe und Prüfungen kann nur der Kontoinhaber mit
-Schreibzugriff; die Funktion „Finanzamt“ muss unter Einstellungen → Funktionen
-eingeschaltet sein. `permission_denied` oder `requires_owner_connection`: mit der
-Verbindung des Kontoinhabers oder in der App weiter. Bei verlorener Antwort
-zuerst `get_vat_return_status` lesen. Einen Entwurf (`prepare_vat_filing`,
-`configure_vat_filing`) bei offenem Ausgang mit demselben Token identisch
-wiederholen; eine lokale Prüfung (`validate_vat_filing`) mit unklarem Ausgang
-nie neu anstoßen, sondern Status lesen und in der App klären. Bei `busy` bzw.
-`setup_busy` identisch nach 2 Sekunden, höchstens zweimal. Nie einen zweiten
-Entwurf anlegen. `setup_changed`: Kontext neu lesen, neue Vorschau. Fehlt ein
-ELSTER-Zertifikat, meldet `get_vat_return_status` das im `hint`; es wird in der
-App eingerichtet.
+## Entwurf lokal prüfen und zur Abgabe öffnen
+
+Bei `issues` Hinweise von Sperren (`blocking`, `preflight_blocked`) trennen.
+Ursache (`cause`), betroffene Belege (`document_reviews`) und mögliche
+Korrektur (`correction`) nennen, soweit geliefert. Bei
+`user_decision_required=true` den Nutzer entscheiden lassen. Sperren nie umgehen.
+
+1. **Lokal prüfen.** `validate_vat_filing` mit `filing_id` und
+   `expected_revision` aus `next_actions` aufrufen. Quellen und Umfang der
+   Vorschau zeigen. Erst nach ausdrücklichem Ja identisch mit
+   `confirmation_token` wiederholen. Jede neue Prüfung braucht eine neue
+   Vorschau und Zustimmung. Die lokale Prüfung sendet nichts.
+2. **Status lesen.** Bei `queued` mit `get_vat_return_status` und `filing_id`
+   den Stand abfragen, die Prüfung nicht erneut starten. Auch `validated`
+   bedeutet noch keine Annahme. Nach einer steuerlich relevanten Buchungsänderung
+   die Abgabereife neu prüfen. Bei `submission_unknown` nur in der App klären,
+   nichts neu senden lassen.
+3. **Zertifikat prüfen.** Mit `check_elster_certificates` und der `filing_id`
+   die Freigaben und Hindernisse für die gesamte Meldung prüfen. Fehlt eine
+   Firmenfreigabe, eine Änderung für die betroffene Firma anbieten.
+4. **Zum Senden in die App.** `filing_url`, den Link aus `next_actions`
+   (`open_app`) oder `filing.native_url` geben, sonst „in Fin3000 unter
+   Buchhaltung → Finanzamt“. Dort prüft der Nutzer und sendet mit seinem
+   ELSTER-Zertifikat. Danach `get_vat_return_status` erneut lesen.
+
+Entwürfe und lokale Prüfungen erfordern die Verbindung des Kontoinhabers mit
+Schreibzugriff und „Finanzamt“ unter Einstellungen → Funktionen. Bei verlorener
+Antwort zuerst `get_vat_return_status` lesen. Bleibt der Ausgang unklar,
+nur Entwurf oder Einrichtung mit demselben Token identisch wiederholen.
+Eine unklare lokale Prüfung nie erneut anstoßen, den Stand in der App klären.
+Bei vorübergehender Belegung nach 2 Sekunden höchstens zweimal identisch
+wiederholen. Bei geänderter Einrichtung Kontext und Vorschau erneuern.
+Nie einen zweiten Entwurf anlegen.
 
 ## Abgaben, die nur in der App gehen
 
-EÜR, Gewerbesteuer und Zerlegung, Feststellungserklärung und E-Bilanz haben kein
-Werkzeug in dieser Verbindung. Vorher mit Lese-Werkzeugen prüfen, ob das Jahr
-fertig ist:
+Gewerbesteuer und Zerlegung, Feststellungserklärung und E-Bilanz bereitet der
+Nutzer in der App vor. Vorher mit Lese-Werkzeugen prüfen, ob das Jahr fertig ist:
 
 - `get_bookkeeping_status` und `check_bookkeeping` für das ganze Jahr,
   `get_financial_report` für das vorläufige Jahresergebnis. `list_open_items`
   zeigt den aktuellen Bestand. Für den damaligen Stand einen zum Jahresende
   gesicherten OPOS-Bericht heranziehen, falls vorhanden.
-- `get_vat_return_status` mit `year`, ob alle Voranmeldungen angenommen sind und
-  ob es schon Entwürfe gibt (`procedure`: `euer`, `trade_tax`,
-  `trade_tax_allocation`, `partnership`, `ebilanz`).
+- Mit `get_vat_return_status` und `year` prüfen, ob alle Voranmeldungen
+  angenommen sind und welche Entwürfe zum gewünschten Verfahren vorliegen.
 
 Dann erklären, was in der App unter Buchhaltung → Finanzamt im geführten Ablauf
 „Steuererklärung vorbereiten“ kommt:
@@ -374,17 +459,12 @@ Dann erklären, was in der App unter Buchhaltung → Finanzamt im geführten Abl
    will das Finanzamt einen Beleg (z. B. Bescheid oder Aufstellung); ihn in die
    Dokumente hochladen und auswählen.
 4. **Prüfen:** speichern und prüfen lassen.
-5. **Senden:** mit dem ELSTER-Zertifikat.
+5. **Senden.** Der Nutzer wählt das für die Firma freigegebene ELSTER-Zertifikat
+   und bestätigt die Übermittlung in der App.
 
 Bereithalten: Steuernummer und Finanzamt in den Stammdaten, ELSTER-Zertifikat,
 die gebuchten Belege des Jahres. Dazu je Abgabe:
 
-- **EÜR:** Fehlt die EÜR des Vorjahres in Fin3000, die Vorjahreswerte zu
-  Schuldzinsen aus der alten Erklärung. Für regelmäßig wiederkehrende
-  Zahlungen rund um den Jahreswechsel (22.12. bis 10.01., Zehn-Tage-Regel)
-  zeigt Fin3000 eine Auswahl zur Jahreszuordnung; der Nutzer entscheidet sie
-  in der App. Die Berechnung berücksichtigt weiterhin alle Zahlungen des
-  Jahres. Konten unter „Sonstiges“ fließen ohne zusätzliche Bestätigung ein.
 - **Gewerbesteuer:** Gemeinden der Betriebsstätten; den Gewerbeverlust aus dem
   letzten Bescheid, wenn Fin3000 ihn nicht kennt; einen Grund für jeden Betrag,
   der von den Buchungen abweicht.
@@ -409,8 +489,8 @@ Nutzer löst sie aus. Zum Jahresende und im Januar/Februar:
   kennt die Vorjahressteuer erst, wenn alle zwölf Monate angenommen sind.
 - **Jahreserklärungen des Vorjahres:** Fin3000 rechnet mit den angenommenen
   Voranmeldungen; fehlen Monate, fragt es nach einer belegten Summe, z. B. aus
-  den Bescheiden. Umsatzsteuer-Jahreserklärung hier vorbereiten, die übrigen in
-  der App.
+  den Bescheiden. Umsatzsteuer-Jahreserklärung und EÜR hier vorbereiten,
+  die übrigen in der App.
 - **Neues Jahr noch nicht angeboten:** Das gilt für Sondervorauszahlung, erste
   Voranmeldung und Jahreserklärungen gleichermaßen. Bietet Fin3000 ein Jahr noch
   nicht an, ist es noch nicht freigegeben; nicht umgehen, in der App nachsehen.
@@ -424,16 +504,17 @@ Nutzer löst sie aus. Zum Jahresende und im Januar/Februar:
 
 ## Ergebnis
 
-Gib je Firma eine Checkliste mit `Erledigt`, `Prüfen` und `Nicht beurteilbar`:
-Stammdaten, Buchhaltung des Zeitraums, Entwurf, lokale Prüfung, Status. Nenne
-Zeitraum, Beträge nur aus Fin3000 (als vorläufig) und die gelieferten Links.
+Ordne Stammdaten, Buchhaltung, Entwurf, lokale Prüfung und Status je Firma
+unter `Erledigt`, `Prüfen` und `Nicht beurteilbar` ein. Bei ELSTER gehören
+Zertifikat und Firmenfreigabe dazu. Nenne Zeitraum, vorläufige Beträge
+aus Fin3000 und die gelieferten Links.
 Schließe mit dem nächsten Schritt des Nutzers, meist: „In der App prüfen und
 senden; Frist in Fin3000 unter Finanzamt prüfen.“
 
 ## Wenn etwas nicht klappt
 
-- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, Fin3000 im
-  Host neu zu verbinden (in Claude „Verbinden“ bzw. `/mcp` → Authenticate).
+- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, die
+  Verbindung zu Fin3000 zu erneuern.
   Nichts raten, nichts aus alten Antworten übernehmen.
 - **Werkzeug fehlt in der Liste:** Rolle oder Zugriffsstufe erlauben es nicht,
   oder Server bzw. Plugin sind älter als dieser Skill. `get_capabilities`

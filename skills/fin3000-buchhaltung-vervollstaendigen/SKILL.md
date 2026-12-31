@@ -18,6 +18,11 @@ Eine Bedienungsanleitung ersetzt keine verfügbare Agentenaktion.
 - „Was fehlt im November?“ bleibt eine Prüfung mit
   `fin3000-monatsabschluss`. Für „Mach meine UStVA fertig“ zu
   `fin3000-steuererklaerungen` wechseln. Keinen zweiten Gesamtlauf starten.
+- „Zeig mir diese Zahlungen in Fin3000“ braucht nur einen Listenlink.
+  Für 1–50 gefundene Zahlungen `get_context` mit `workflow="list_links"`
+  und `transaction_ids` ohne `business_unit_id` und `for_date` aufrufen.
+  Die gelieferte `list_url` verwenden. Dafür keinen Vorschlag mit
+  `prepare_accounting_review` oder `prepare_booking_review` anlegen.
 - „Nimm diese Buchung zurück“ betrifft einen ausgewählten Vorgang. Direkt
   zur passenden Einzelaktion gehen. Eine vollständige Beleginventur wird
   nur für den entsprechenden Auftrag oder eine Vollständigkeitsprüfung
@@ -328,9 +333,9 @@ Bestätigungsweg:
   verwenden: Ohne `request_id` gilt der manuelle Weg mit `proposal_id` oben.
   Nach Antwortverlust dieselbe `request_id` mit identischen Angaben; nie einen
   unsicheren Vorgang ersetzen.
-- `prepare_accounting_review` speichert nur einen 30 Minuten gültigen Entwurf
-  mit Link, falls der Nutzer den Vorschlag selbst in Fin3000 ansehen will. Es
-  ändert nichts, nimmt keinen Token und ist für die Ausführung nicht nötig.
+- `prepare_accounting_review` speichert einen Änderungsvorschlag für 30 Minuten,
+  falls der Nutzer ihn in der Transaktionsliste ansehen will. Es ändert keine
+  Buchung, nimmt keinen Token und ist für die Ausführung nicht nötig.
 
 ## Private Umsätze und einzelne Transaktionen
 
@@ -384,7 +389,9 @@ einmal bestätigen, gleiche Parameter mit `confirmation_token`.
 ## Anlagen und AfA
 
 - `list_fixed_assets` mit `business_unit_id` liest Anlagen und gespeicherte
-  Anlagenbefunde; ohne `asset_id` allen Cursorn folgen. Ob die Buchhaltung
+  Anlagenbefunde. Ohne `asset_id` allen Cursorn folgen. Bei einem Fahrzeug
+  zeigt `electric_or_plugin_hybrid`, ob es sich um ein Elektrofahrzeug oder
+  einen Plug-in-Hybrid handelt. `null` heißt ungeklärt. Ob die Buchhaltung
   vollständig ist, zeigt erst `check_bookkeeping`.
 - `save_fixed_asset` legt eine Anlage an oder ändert sie (`asset_id`), auch den
   Abgang (`status=disposed`, `disposal_date`, `disposal_proceeds`). Nur echte
@@ -395,6 +402,11 @@ einmal bestätigen, gleiche Parameter mit `confirmation_token`.
   Nutzungsdauer, Methode, betriebliche Nutzung, Sonderabschreibung oder
   Investitionsabzugsbetrag nie schätzen, sondern erfragen; Fin3000 gibt dazu
   Hinweise, die Entscheidung trifft der Nutzer.
+- Den Antrieb nur nach Beleg oder Auskunft des Nutzers mit
+  `changes.electric_or_plugin_hybrid` speichern. Verlangt Fin3000 bei einer
+  Änderung die Bestätigung betroffener Steuererklärungen, diese und die
+  Folgen zeigen. Erst nach ausdrücklichem Ja genau deren Kennungen in
+  `changes.acknowledged_filing_ids` übergeben.
 - Verbindungsmodus wie bei `create_booking`: mit `confirm_writes=false` direkt
   mit stabiler `request_id`, sonst bzw. mit `execution_mode=manual` Vorschau,
   Ja, identisch mit Token. Bei unklarem Ausgang dieselbe `request_id` bzw.
@@ -445,8 +457,8 @@ Zahlungsauslösung und Festschreibung bleiben außerhalb dieses Workflows.
 
 ## Wenn etwas nicht klappt
 
-- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, Fin3000 im
-  Host neu zu verbinden (in Claude „Verbinden“ bzw. `/mcp` → Authenticate).
+- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, die
+  Verbindung zu Fin3000 zu erneuern.
   Nichts raten, nichts aus alten Antworten übernehmen.
 - **Werkzeug fehlt in der Liste:** Der Server oder das Plugin ist älter als
   dieser Skill. Plugin und Verbindung neu laden lassen. Ein fehlendes Werkzeug

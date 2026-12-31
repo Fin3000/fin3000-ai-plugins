@@ -54,7 +54,11 @@ Belegnummer, Datum und den nächsten sinnvollen Prüfschritt nennen.
    - `search_sales_documents` und danach bei Bedarf `get_sales_document` für
      Ausgangsbelege;
    - `search_incoming_invoices` für Eingangsrechnungen;
-   - `search_transactions` für Bank- und Kassenbewegungen;
+   - `search_transactions` für Bank- und Kassenbewegungen. Für einen Link
+     zu genau diesen Zahlungen ihre `id` als Liste in `transaction_ids`
+     (1–50 UUIDs) an `get_context` mit `workflow="list_links"` übergeben.
+     Dabei `business_unit_id` und `for_date` weglassen und die gelieferte
+     `list_url` verwenden.
    - `search_journal_entries` für Buchungen und `get_booking_context` für die
      Details einzelner Buchungen oder Transaktionen;
    - `search_clients`, `get_client` und `get_client_account_context` für
@@ -85,7 +89,7 @@ Belegnummer, Datum und den nächsten sinnvollen Prüfschritt nennen.
   `fin3000-buchhaltung-vervollstaendigen` (Belege, Buchungen, Korrekturen,
   Stornos, private Umsätze, Anlagen), `fin3000-rechnungen` (Rechnungsentwürfe),
   `fin3000-kunden` (Kunden) oder `fin3000-steuererklaerungen`
-  (Umsatzsteuer-Entwürfe).
+  (Umsatzsteuer- und EÜR-Entwürfe, ELSTER-Firmenfreigaben).
 - Verbindlichkeiten, Eingangsrechnungen, Transaktionen oder Journalbereiche
   dürfen nicht als BU-genau bezeichnet werden, wenn das jeweilige Tool nur den
   Owner-Scope liefert. Weise den Scope sichtbar aus.
@@ -98,8 +102,8 @@ Belegnummer, Datum und den nächsten sinnvollen Prüfschritt nennen.
 
 ## Wenn etwas nicht klappt
 
-- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, Fin3000 im
-  Host neu zu verbinden (in Claude „Verbinden“ bzw. `/mcp` → Authenticate).
+- **Nicht verbunden oder Anmeldung abgelaufen:** Bitte den Nutzer, die
+  Verbindung zu Fin3000 zu erneuern.
   Nichts raten, nichts aus alten Antworten übernehmen.
 - **Werkzeug fehlt in der Liste:** Der Server oder das Plugin ist älter als
   dieser Skill. Plugin und Verbindung neu laden lassen. Ein fehlendes Werkzeug
