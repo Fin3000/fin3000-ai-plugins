@@ -38,7 +38,8 @@ dort erneut prüfen, wo sie den Befund beeinflussen.
   und sendet nichts. Behaupte nie, etwas sei gesendet oder angenommen, solange
   `get_vat_return_status` es nicht meldet.
 - **Einzelschritte im Steuerassistenten.** `configure_vat_filing`,
-  `prepare_vat_filing` und `validate_vat_filing` verlangen jeweils ihre eigene
+  `prepare_vat_filing`, `validate_vat_filing`, `prepare_income_tax_return` und
+  `validate_income_tax_return` verlangen jeweils ihre eigene
   Vorschau und ein ausdrückliches Ja vor der Wiederholung mit
   `confirmation_token`. Buchungsfreigaben ersetzen diese Bestätigung nicht.
   Der Gesamtlauf `complete_ustva` und `save_tax_report` folgen dagegen dem
@@ -210,6 +211,7 @@ in der App. Bei einer Nullmeldung die Erklärung direkt im Portal bearbeiten.
 | Umsatzsteuer-Jahreserklärung | Firmen, die Umsatzsteuer berechnen | für das Vorjahr | ja |
 | EÜR (Einnahmenüberschussrechnung) | Einzelunternehmen und GbR ohne Bilanz | für das Vorjahr | ja, mit Anlage AVEÜR |
 | Gewerbesteuererklärung | gewerbliche Einzelunternehmen und GbR, GmbH und UG, nicht Freiberufler | für das Vorjahr | nur in der App |
+| Persönliche Einkommensteuererklärung | der Kontoinhaber selbst, Einzelveranlagung | derzeit für 2025 | teilweise, persönliche Angaben in der App |
 | Körperschaftsteuererklärung | GmbH und UG | für das Vorjahr | nur in der App (derzeit für 2025) |
 | Gewerbesteuer-Zerlegung | wer Betriebsstätten in mehreren Gemeinden hat oder umgezogen ist | für das Vorjahr | nur in der App |
 | Feststellungserklärung | GbR | für das Vorjahr | nur in der App |
@@ -235,11 +237,9 @@ Erklärungen für den Nutzer:
   Umsatz im Vorjahr und 100.000 € im laufenden Jahr (bis 2024: 22.000 € und
   50.000 €). Das Ergebnis ist ein Vorschlag; die Entscheidung trifft der Nutzer.
 - **Nur in der App:** Körperschaft- und Gewerbesteuererklärung einer GmbH oder
-  UG bereitet Fin3000 derzeit für das Jahr 2025 vor; die eigene
-  Einkommensteuererklärung des Kontoinhabers hat einen eigenen Bereich unter
-  Finanzamt. Über diese Verbindung gibt es dafür kein Werkzeug; nur den Status
-  mit `get_vat_return_status` (`procedure=corporation_tax` bzw. `trade_tax`)
-  lesen.
+  UG bereitet Fin3000 derzeit für das Jahr 2025 vor. Über diese Verbindung gibt
+  es dafür kein Werkzeug; nur den Status mit `get_vat_return_status`
+  (`procedure=corporation_tax` bzw. `trade_tax`) lesen.
 - **Nicht in Fin3000:** die Feststellung anderer Personengesellschaften als der
   GbR und Jahre, die Fin3000 nicht anbietet. Das läuft direkt über ELSTER oder
   einen Steuerberater.
@@ -299,6 +299,33 @@ Kontoinhaber mit Schreibzugriff. Danach `get_company_setup` neu lesen.
 4. Firma, Geschäftsjahr, Beträge, offene Punkte und Wirkung der Vorschau
    zeigen. Erst nach ausdrücklichem Ja identisch mit `confirmation_token`
    wiederholen. Danach wie unten den Entwurf prüfen und in der App öffnen.
+
+## Persönliche Einkommensteuer 2025 vorbereiten
+
+Nur für den Kontoinhaber und seine Einzelveranlagung (`subject=self`,
+`year=2025`). Eine gemeinsame Veranlagung führt der Nutzer in der App. Melden
+die Werkzeuge fehlende Rechte, den Link zur App nennen. Kein Ersatz über
+andere Werkzeuge.
+
+1. `get_income_tax_return` zeigt den Stand, die geprüften EÜR-Gewinne, die
+   unterstützten Felder und die Schritte in der App. Private Beträge liefert es
+   nicht zurück. Einen vorhandenen Fall mit `case_id` und seiner `revision` als
+   `expected_revision` weiterführen, nie einen zweiten anlegen.
+2. `prepare_income_tax_return` übernimmt EÜR-Quellen mit `source_id` und
+   `revision` genau wie gelesen. Als `amounts` gehen nur ganze Euro aus Belegen,
+   die der Nutzer bestätigt: Basiskrankenversicherung (`private_basic_health`),
+   Pflegepflichtversicherung (`mandatory_nursing`), Erstattungen
+   (`insurance_refund`) und Kindergeld (`child_benefit`, nur mit einem schon in
+   der App angelegten Kind als `child_index`). Vorschau zeigen, auf ein
+   ausdrückliches Ja warten, dann identisch mit `confirmation_token` wiederholen.
+3. `validate_income_tax_return` stößt nach eigener Vorschau und Zustimmung die
+   lokale Prüfung an. Danach den Stand mit `get_income_tax_return` lesen. Eine
+   bestandene Prüfung ist keine Abgabe.
+
+Steuer-ID, Religion, Bankverbindung und Angaben zu Kindern nie im Chat
+erfragen. Der Nutzer trägt sie in der App unter Finanzamt → Einkommensteuer ein,
+wählt dort sein ELSTER-Zertifikat und sendet selbst. Keine Steuerlast und keine
+Erstattung ausrechnen oder versprechen.
 
 ## Umsatzsteuer und ZM in einzelnen Schritten vorbereiten
 

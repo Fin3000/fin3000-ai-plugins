@@ -4,10 +4,11 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
-## [1.7.0] - 2026-12-30
+## [1.7.0] - 2026-12-31
 
-Skills auf den Stand von Fin3000 v0.77.0 gebracht.
+Skills auf den Stand von Fin3000 v0.78.0 gebracht.
 
+- Der Assistent bereitet auf Wunsch die persönliche Einkommensteuererklärung 2025 des Kontoinhabers vor, übernimmt geprüfte EÜR-Gewinne und stößt die lokale Prüfung an. Persönliche Angaben und die Übermittlung bleiben in der App (Fin3000 v0.78.0).
 - Vor der Abgabe prüft der Assistent das ELSTER-Zertifikat für alle beteiligten Firmen und nennt Ablaufdatum und Versandhindernisse.
 - Je Firma lässt sich eine Freigabe erteilen oder entziehen und ein Standardzertifikat wählen. Jede Änderung erfordert eine Vorschau und ausdrückliche Zustimmung. Den Versand übernimmt der Nutzer in der App.
 - Der Assistent bereitet auf Wunsch die EÜR mit Anlagenverzeichnis vor.
