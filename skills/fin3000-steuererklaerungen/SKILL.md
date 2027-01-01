@@ -317,8 +317,17 @@ andere Werkzeuge.
    Steuernummer, IBAN, Religion, Versicherungsnummer oder Kinderdaten im
    Chat abfragen. Die App über den zurückgegebenen `link` öffnen lassen,
    wenn der Inhaber private Details einsehen oder eine Zuordnung klären muss.
-   Bestätigte EÜR-Zuordnungen über `sources` mit gelesener `source_id` und
-   `revision` ergänzen. Nie nach Firmenname, Gewinn oder Listenposition raten.
+   Die Erklärung läuft auch ohne EÜR. Einen unabhängig bekannten Gewinn
+   oder Verlust in `amounts` direkt eintragen, z. B.
+   `[{"field":"profit_s","euros":4200,"activity":"Beratung"}]` für Anlage S
+   oder `profit_g` für G. Bei mehreren Einträgen den passenden
+   `business_index` (1 oder 2) angeben. Tätigkeiten ohne Identifikatoren
+   eingeben. Bei `profit_s.1.activity` genügt die fehlende Tätigkeit für
+   diesen Eintrag. Den gespeicherten Betrag nicht erneut erfragen.
+   Für eine bestätigte EÜR-Zuordnung stattdessen `sources` mit gelesener
+   `source_id` und `revision` verwenden. Keinen Betrieb doppelt erfassen.
+   Nie einen nicht verifizierten Import als Direkteingabe ausgeben.
+   Nie nach Firmenname, Gewinn oder Listenposition raten.
    Unterstützte Änderungen in `amounts` sind ganze Euro für
    `private_basic_health`, `mandatory_nursing`, `insurance_refund` oder
    `child_benefit` für einen bereits berechtigten `child_index`.
