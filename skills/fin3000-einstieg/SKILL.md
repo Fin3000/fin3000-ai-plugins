@@ -159,3 +159,10 @@ Gespräch, keine Kennnummern oder Zugangsdaten.
   KI-Assistent selbst ausgeschaltet (gleicher Ort).
 - **Keine Berechtigung:** Das Konto darf diesen Bereich nicht sehen. Den Admin
   des Fin3000-Kontos fragen; keine Ersatzdaten liefern.
+
+## Persönliche Einkommensteuer
+
+Bei „Mach meine Einkommensteuer 2025“ zum Skill `fin3000-steuererklaerungen`
+wechseln. Mit `get_income_tax_return(contract_revision=2)` beginnen. Bekannte
+Angaben und zugeordnete EÜR weiterverwenden. Private Kennungen bleiben in
+Fin3000. Technische Probleme getrennt von tatsächlichen Lücken behandeln.

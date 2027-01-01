@@ -473,3 +473,10 @@ Zahlungsauslösung und Festschreibung bleiben außerhalb dieses Workflows.
 ## Versehentliche Privatmarkierung
 
 Bei einem ausdrücklichen Korrekturauftrag den Umsatz mit `search_transactions`, `is_business=false` und der gewählten Firma suchen. Mehrdeutige Treffer mit Datum, Gegenpartei und Betrag zur Auswahl zeigen. Mit `mark_transactions_business` die ausgewählten Umsätze wieder als betrieblich kennzeichnen. Dieselbe Auftrags-ID bei einer Wiederholung verwenden. Die Korrektur selbst erzeugt keine Buchung. Beauftragt der Nutzer auch eine Kontierung, die normale Buchungsprüfung anschließen. Für einen schon auf ein Privatkonto gebuchten Umsatz den vorhandenen Journalsatz mit `get_booking_context` prüfen und den passenden Korrekturweg verwenden.
+
+## Persönliche Einkommensteuer
+
+Bei „Mach meine Einkommensteuer 2025“ zum Skill `fin3000-steuererklaerungen`
+wechseln. Mit `get_income_tax_return(contract_revision=2)` beginnen. Bekannte
+Angaben und zugeordnete EÜR weiterverwenden. Private Kennungen bleiben in
+Fin3000. Technische Probleme getrennt von tatsächlichen Lücken behandeln.
