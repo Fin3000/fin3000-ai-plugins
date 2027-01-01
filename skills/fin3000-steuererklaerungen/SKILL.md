@@ -375,8 +375,8 @@ andere Werkzeuge.
 Beispiel mit Testdaten für einen bereits zugeordneten Betrieb und zwei
 berechtigte Kinder. „Ich kann den Gewinn aus der geprüften EÜR in Anlage S
 übernehmen. Die Angaben zu beiden Kindern liegen bereits vor.
-[Übernahme ansehen](<link>). Soll ich diese Änderungen zusammen speichern?“
-Den Platzhalter durch den gelieferten Link ersetzen. Keine Schätzung einer
+Übernahme ansehen. Soll ich diese Änderungen zusammen speichern?“
+„Übernahme ansehen“ mit dem zurückgegebenen `link` verknüpfen. Keine Schätzung einer
 Erstattung oder Steuerlast. Fehlt die zweite Vertragsversion, nur den
 erreichbaren Stand melden und die App verlinken.
 

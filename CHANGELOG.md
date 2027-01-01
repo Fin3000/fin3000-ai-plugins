@@ -4,6 +4,8 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+- Das Beispiel zur Einkommensteuer nennt den Link aus der Vorschau, damit die Anleitung keinen ungültigen Dateiverweis enthält.
+
 - Die Anleitung für den ersten Einkommensteuerfall berücksichtigt bestätigte Profilangaben, Kinderanteile und die Grenzen der Eingabe im Chat.
 
 - Die Anleitung beschreibt auch die direkte Eingabe von Tätigkeit und Gewinn ohne EÜR.
