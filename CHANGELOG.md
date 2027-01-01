@@ -4,6 +4,8 @@ All notable changes to the Fin3000 AI plugin packages are documented here.
 
 ## [Unreleased]
 
+- Die Anleitung für den ersten Einkommensteuerfall berücksichtigt bestätigte Profilangaben, Kinderanteile und die Grenzen der Eingabe im Chat.
+
 - Die Anleitung beschreibt auch die direkte Eingabe von Tätigkeit und Gewinn ohne EÜR.
 - Die Anleitung zur Einkommensteuer 2025 nutzt die gebündelte Vorbelegung, die lesende Quittung und die gesonderte lokale Prüfung.
 

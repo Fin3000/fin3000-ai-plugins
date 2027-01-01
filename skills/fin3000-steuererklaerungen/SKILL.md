@@ -317,6 +317,19 @@ andere Werkzeuge.
    Steuernummer, IBAN, Religion, Versicherungsnummer oder Kinderdaten im
    Chat abfragen. Die App über den zurückgegebenen `link` öffnen lassen,
    wenn der Inhaber private Details einsehen oder eine Zuordnung klären muss.
+   Auch beim Erstlauf ohne Fall alle Gruppen mit `source_kind=tax_profile`
+   nutzen. Die persönliche Zuordnung im Profil genügt für eine erneut
+   verifizierte EÜR. Keine zusätzliche Auswahl und keinen zweiten Gewinn
+   anlegen. Ein privates Profil ist freiwillig. Im Bereich „Mein Steuerprofil“
+   können Inhaber für 2025 Kinderanteile je Kind unabhängig vom
+   Kindergeldanspruch angeben. Anteile, Religion und Vertretungsbefugnis
+   nie aus anderen Angaben ableiten.
+   Nur wenn der Inhaber ausdrücklich die Speicherung seiner Konfessionslosigkeit
+   am 31.12.2025 für diese Erklärung beauftragt hat und `religion` den
+   `next_action=accepts_confirmed_statements` meldet, im selben Vorschauaufruf
+   `confirmed_non_denominational=true` setzen. Als persönliche Angabe in die
+   gemeinsame Freigabe aufnehmen. Bei fehlender Freischaltung den Parameter
+   weglassen und alle anderen verfügbaren Daten nutzen.
    Die Erklärung läuft auch ohne EÜR. Einen unabhängig bekannten Gewinn
    oder Verlust in `amounts` direkt eintragen, z. B.
    `[{"field":"profit_s","euros":4200,"activity":"Beratung"}]` für Anlage S
