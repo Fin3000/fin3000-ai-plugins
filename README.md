@@ -58,7 +58,7 @@ mit Kunde, Betrag, Fälligkeit und einem Link zu deinen Daten in Fin3000.com.
 | `fin3000-integrationen` | „Wie erfährt mein CRM von Teilzahlungen und wie rufe ich die Rechnung per REST ab?“ |
 | `fin3000-monatsabschluss` | „Was fehlt zum Monatsende? Bitte nur prüfen.“ |
 | `fin3000-buchhaltung-vervollstaendigen` | „Erledige die Buchhaltung für November und zeige mir die offenen Punkte.“ |
-| `fin3000-steuererklaerungen` | „Prüfe Reverse Charge und OSS.“ Oder „Mach die UStVA für September fertig.“ |
+| `fin3000-steuererklaerungen` | „Mach meine Einkommensteuer 2025.“ Oder „Bereite die UStVA für September vor.“ |
 
 **Freigabe und Versand.** Fragen nach Zahlen und die Monatsprüfung bleiben
 lesend. Freigegebene Aktionen können im Direktmodus sofort speichern oder

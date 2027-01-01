@@ -1,6 +1,6 @@
 ---
 name: fin3000-steuererklaerungen
-description: "Prüfe in Fin3000 Abgabereife, Reverse Charge, OSS, ZM, UStVA-Status und ELSTER-Zertifikate. Verwalte Freigaben und Standardzertifikate je Firma. Bereite UStVA, EÜR und Jahreserklärungen auf Auftrag vor, setze einen Lauf fort oder führe durch den Jahreswechsel. Die Übermittlung bleibt beim Nutzer."
+description: "Prüfe in Fin3000 Abgabereife, Reverse Charge, OSS, ZM, UStVA-Status und ELSTER-Zertifikate. Verwalte Freigaben und Standardzertifikate je Firma. Bereite persönliche Einkommensteuer 2025 mit vorhandenen Nachweisen, UStVA, EÜR und Jahreserklärungen auf Auftrag vor, setze einen Lauf fort oder führe durch den Jahreswechsel. Die Übermittlung bleibt beim Nutzer."
 ---
 
 # Abgaben ans Finanzamt vorbereiten
@@ -211,7 +211,7 @@ in der App. Bei einer Nullmeldung die Erklärung direkt im Portal bearbeiten.
 | Umsatzsteuer-Jahreserklärung | Firmen, die Umsatzsteuer berechnen | für das Vorjahr | ja |
 | EÜR (Einnahmenüberschussrechnung) | Einzelunternehmen und GbR ohne Bilanz | für das Vorjahr | ja, mit Anlage AVEÜR |
 | Gewerbesteuererklärung | gewerbliche Einzelunternehmen und GbR, GmbH und UG, nicht Freiberufler | für das Vorjahr | nur in der App |
-| Persönliche Einkommensteuererklärung | der Kontoinhaber selbst, Einzelveranlagung | derzeit für 2025 | teilweise, persönliche Angaben in der App |
+| Persönliche Einkommensteuererklärung | der Kontoinhaber selbst, Einzelveranlagung | derzeit für 2025 | Status, gebündelte Vorbelegung und lokale Prüfung über MCP. Geschützte Änderungen und Versand in der App |
 | Körperschaftsteuererklärung | GmbH und UG | für das Vorjahr | nur in der App (derzeit für 2025) |
 | Gewerbesteuer-Zerlegung | wer Betriebsstätten in mehreren Gemeinden hat oder umgezogen ist | für das Vorjahr | nur in der App |
 | Feststellungserklärung | GbR | für das Vorjahr | nur in der App |
@@ -307,25 +307,78 @@ Nur für den Kontoinhaber und seine Einzelveranlagung (`subject=self`,
 die Werkzeuge fehlende Rechte, den Link zur App nennen. Kein Ersatz über
 andere Werkzeuge.
 
-1. `get_income_tax_return` zeigt den Stand, die geprüften EÜR-Gewinne, die
-   unterstützten Felder und die Schritte in der App. Private Beträge liefert es
-   nicht zurück. Einen vorhandenen Fall mit `case_id` und seiner `revision` als
-   `expected_revision` weiterführen, nie einen zweiten anlegen.
-2. `prepare_income_tax_return` übernimmt EÜR-Quellen mit `source_id` und
-   `revision` genau wie gelesen. Als `amounts` gehen nur ganze Euro aus Belegen,
-   die der Nutzer bestätigt: Basiskrankenversicherung (`private_basic_health`),
-   Pflegepflichtversicherung (`mandatory_nursing`), Erstattungen
-   (`insurance_refund`) und Kindergeld (`child_benefit`, nur mit einem schon in
-   der App angelegten Kind als `child_index`). Vorschau zeigen, auf ein
-   ausdrückliches Ja warten, dann identisch mit `confirmation_token` wiederholen.
-3. `validate_income_tax_return` stößt nach eigener Vorschau und Zustimmung die
-   lokale Prüfung an. Danach den Stand mit `get_income_tax_return` lesen. Eine
-   bestandene Prüfung ist keine Abgabe.
+1. Bei „Mach meine Einkommensteuer 2025“ direkt
+   `get_income_tax_return(year=2025, contract_revision=2)` lesen. Einen
+   vorhandenen Fall mit `case_id` und `revision` als `expected_revision`
+   weiterführen. Unter `groups` sind `present` und `available` geklärt.
+   `coverage=partial` bedeutet, dass Quellen technisch ungeprüft blieben.
+2. `prepare_income_tax_return(year=2025, contract_revision=2, autofill=true)`
+   mit dem Fallpaar, falls vorhanden, aufrufen. Keine private Identität,
+   Steuernummer, IBAN, Religion, Versicherungsnummer oder Kinderdaten im
+   Chat abfragen. Die App über den zurückgegebenen `link` öffnen lassen,
+   wenn der Inhaber private Details einsehen oder eine Zuordnung klären muss.
+   Auch beim Erstlauf ohne Fall alle Gruppen mit `source_kind=tax_profile`
+   nutzen. Die persönliche Zuordnung im Profil genügt für eine erneut
+   verifizierte EÜR. Keine zusätzliche Auswahl und keinen zweiten Gewinn
+   anlegen. Ein privates Profil ist freiwillig. Im Bereich „Mein Steuerprofil“
+   können Inhaber für 2025 Kinderanteile je Kind unabhängig vom
+   Kindergeldanspruch angeben. Anteile, Religion und Vertretungsbefugnis
+   nie aus anderen Angaben ableiten.
+   Nur wenn der Inhaber ausdrücklich die Speicherung seiner Konfessionslosigkeit
+   am 31.12.2025 für diese Erklärung beauftragt hat und `religion` den
+   `next_action=accepts_confirmed_statements` meldet, im selben Vorschauaufruf
+   `confirmed_non_denominational=true` setzen. Als persönliche Angabe in die
+   gemeinsame Freigabe aufnehmen. Bei fehlender Freischaltung den Parameter
+   weglassen und alle anderen verfügbaren Daten nutzen.
+   Die Erklärung läuft auch ohne EÜR. Einen unabhängig bekannten Gewinn
+   oder Verlust in `amounts` direkt eintragen, z. B.
+   `[{"field":"profit_s","euros":4200,"activity":"Beratung"}]` für Anlage S
+   oder `profit_g` für G. Bei mehreren Einträgen den passenden
+   `business_index` (1 oder 2) angeben. Tätigkeiten ohne Identifikatoren
+   eingeben. Bei `profit_s.1.activity` genügt die fehlende Tätigkeit für
+   diesen Eintrag. Den gespeicherten Betrag nicht erneut erfragen.
+   Für eine bestätigte EÜR-Zuordnung stattdessen `sources` mit gelesener
+   `source_id` und `revision` verwenden. Keinen Betrieb doppelt erfassen.
+   Nie einen nicht verifizierten Import als Direkteingabe ausgeben.
+   Nie nach Firmenname, Gewinn oder Listenposition raten.
+   Unterstützte Änderungen in `amounts` sind ganze Euro für
+   `private_basic_health`, `mandatory_nursing`, `insurance_refund` oder
+   `child_benefit` für einen bereits berechtigten `child_index`.
+3. Einmal gemeinsam darstellen, welche Gruppen aus welchen Quellen
+   übernommen werden und was offen bleibt. `included_groups` und
+   `excluded_groups` beachten. Nur echte Lücken (`missing`) und fachliche
+   Konflikte (`conflict`) bündeln. `unknown_applicability` ist keine
+   Pflichtangabe. Bei `authorization_required` nur die konkrete noch offene
+   Zuordnung klären. `technical_error` als technischen Stand erklären und
+   nur bei `retry_read` begrenzt neu lesen. Bei `source_kind=saved_assignment`
+   bleibt die bisherige Zuordnung gespeichert. Der Nachweis ist aktuell
+   ungeprüft. Weder Gewinn noch Zuordnung erfragen. Keine erneute EÜR-Abgabe.
+4. Bei `preview` einmal die ausdrückliche Speicherfreigabe einholen, dann
+   die unveränderten Argumente mit `confirmation_token` senden. Bei
+   `no_changes` oder `no_eligible_data` nichts schreiben und keine neue
+   Vorbereitung behaupten. `saved` quittiert das Speichern. Bei
+   `replayed` gilt das frühere Ergebnis. Bei Verbindungsabbruch über
+   `get_income_tax_return(contract_revision=2, receipt_ref=…)` nachlesen.
+   Nur `committed` belegt den Vorgang, `historical` bezeichnet einen
+   früheren Stand. Bei `unconfirmed` bleibt die Wirkung ungewiss.
+   Niemals blind wiederholen. Keine Token in Links oder Antworten.
+5. Für die lokale Prüfung `validate_income_tax_return` mit
+   `contract_revision=2` und aktuellem Fallpaar separat vorschauen und
+   freigeben lassen. Bei `already_validated` entfällt der Auftrag.
+   `validation_requested` quittiert nur den Auftrag. Solange die gleiche
+   Revision wartet oder geprüft wird, nach 2, 4 und 8 Sekunden und dann alle
+   10 Sekunden lesen, insgesamt höchstens eine Minute. Bei Entzug, Wechsel
+   oder unbekanntem Status aufhören. Den Prüfnachweis unter `validation.state` lesen. Bei `outdated` oder `unverified` bleibt die Prüfung offen. Nur eine aktuell belegte Prüfung
+   desselben Stands als lokal geprüft melden. Zertifikatsauswahl und
+   Versand bleiben dem Nutzer in der App vorbehalten.
 
-Steuer-ID, Religion, Bankverbindung und Angaben zu Kindern nie im Chat
-erfragen. Der Nutzer trägt sie in der App unter Finanzamt → Einkommensteuer ein,
-wählt dort sein ELSTER-Zertifikat und sendet selbst. Keine Steuerlast und keine
-Erstattung ausrechnen oder versprechen.
+Beispiel mit Testdaten für einen bereits zugeordneten Betrieb und zwei
+berechtigte Kinder. „Ich kann den Gewinn aus der geprüften EÜR in Anlage S
+übernehmen. Die Angaben zu beiden Kindern liegen bereits vor.
+[Übernahme ansehen](<link>). Soll ich diese Änderungen zusammen speichern?“
+Den Platzhalter durch den gelieferten Link ersetzen. Keine Schätzung einer
+Erstattung oder Steuerlast. Fehlt die zweite Vertragsversion, nur den
+erreichbaren Stand melden und die App verlinken.
 
 ## Umsatzsteuer und ZM in einzelnen Schritten vorbereiten
 
