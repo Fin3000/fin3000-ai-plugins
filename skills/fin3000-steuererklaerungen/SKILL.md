@@ -212,7 +212,7 @@ in der App. Bei einer Nullmeldung die Erklärung direkt im Portal bearbeiten.
 | EÜR (Einnahmenüberschussrechnung) | Einzelunternehmen und GbR ohne Bilanz | für das Vorjahr | ja, mit Anlage AVEÜR |
 | Gewerbesteuererklärung | gewerbliche Einzelunternehmen und GbR, GmbH und UG, nicht Freiberufler | für das Vorjahr | nur in der App |
 | Persönliche Einkommensteuererklärung | der Kontoinhaber selbst, Einzelveranlagung | derzeit für 2025 | Status, gebündelte Vorbelegung und lokale Prüfung über MCP. Geschützte Änderungen und Versand in der App |
-| Körperschaftsteuererklärung | GmbH und UG | für das Vorjahr | nur in der App (derzeit für 2025) |
+| Körperschaftsteuererklärung | GmbH und UG | für das Vorjahr | nur in der App (2025, für 2026 vorerst ohne Versand) |
 | Gewerbesteuer-Zerlegung | wer Betriebsstätten in mehreren Gemeinden hat oder umgezogen ist | für das Vorjahr | nur in der App |
 | Feststellungserklärung | GbR | für das Vorjahr | nur in der App |
 | E-Bilanz | Firmen, die eine Bilanz aufstellen, z. B. GmbH und UG | nach dem Jahresabschluss | nur in der App |
@@ -236,8 +236,14 @@ Erklärungen für den Nutzer:
   laufenden Jahr meist), bleiben sie sichtbar. Fin3000 prüft ab 2025 gegen 25.000 €
   Umsatz im Vorjahr und 100.000 € im laufenden Jahr (bis 2024: 22.000 € und
   50.000 €). Das Ergebnis ist ein Vorschlag; die Entscheidung trifft der Nutzer.
+- **Jahreserklärungen für 2026:** EÜR, Umsatzsteuer-Jahreserklärung,
+  Körperschaftsteuer und die Feststellung einer freiberuflichen GbR lassen sich
+  vorbereiten und lokal prüfen. Der Versand ist noch nicht freigegeben. Fin3000
+  nennt das unter den Versandhindernissen. Den Entwurf behalten und die Abgabe
+  später in der App prüfen. Gewerbesteuer, Zerlegung und die Feststellung einer
+  gewerblichen GbR folgen, sobald die Finanzverwaltung das Formular freigibt.
 - **Nur in der App:** Körperschaft- und Gewerbesteuererklärung einer GmbH oder
-  UG bereitet Fin3000 derzeit für das Jahr 2025 vor. Über diese Verbindung gibt
+  UG. Die Gewerbesteuer gibt es dort derzeit für 2025. Über diese Verbindung gibt
   es dafür kein Werkzeug; nur den Status mit `get_vat_return_status`
   (`procedure=corporation_tax` bzw. `trade_tax`) lesen.
 - **Nicht in Fin3000:** die Feststellung anderer Personengesellschaften als der
@@ -268,6 +274,8 @@ was fehlt. Benötigt werden:
   Immer mit `vat_calculation_method_effective_from`. Ist nur, wenn der Nutzer
   sagt, dass das Finanzamt sie genehmigt hat; dann zusätzlich
   `vat_ist_permission_confirmed=true`. Die Wahl trifft der Nutzer, nicht die KI.
+  Ohne eigene Angabe gilt bei neuen Firmen Soll erst ab dem Tag der Anlage.
+  Fehlt die Angabe für einen Teil des Jahres, den früheren Beginn erfragen.
 
 Fehlende Angaben außer den Kennnummern speichert `configure_company_setup` wie in
 `fin3000-firma-einrichten`, nur die geänderten Felder. Es folgt dem
@@ -437,10 +445,20 @@ erreichbaren Stand melden und die App verlinken.
      `special_advance_credit_confirmed=true` in der letzten Voranmeldung des
      Jahres nur, wenn er die Sondervorauszahlung wirklich bezahlt hat;
      `manual_supplements` nur mit seinem Betrag und Grund.
+   - Umsatzsteuer-Jahreserklärung ab 2026: Differenzbesteuerung (§ 25a) und
+     Reiseleistungen (§ 25) stehen in eigenen Zeilen. Meldet Fin3000 Umsätze auf
+     einem gemeinsamen Konto für beide Regelungen (`VAT_ANNUAL_MARGIN_SCHEME`),
+     den Nutzer fragen, welche zutrifft. Die Antwort in `filing_input` als
+     `collective_margin_scheme` übergeben, `SECTION_25A` für gebrauchte Waren
+     oder `SECTION_25` für Reisen. Trifft beides zu, das Feld weglassen und die
+     Beträge zuerst auf die genannten getrennten Konten umbuchen lassen.
+     Ohne diese Meldung nicht danach fragen.
    - Berichtigung: `correction_of` mit der ursprünglichen ID. Einen
      Voranmeldungs-Entwurf kann diese Verbindung nicht ändern oder verwerfen
      (dafür die App); Jahreserklärungen nutzen `draft_action` mit
      `expected_revision`.
+   - Voranmeldung und Zusammenfassende Meldung gibt es erst nach Ablauf des
+     Zeitraums. Für die Zusammenfassende Meldung gilt das auch für Entwürfe.
    - Zusammenfassende Meldung: Empfänger kommen aus gespeicherten Rechnungen.
      Empfänger nur aus Buchungen oder Korrekturen fremder Meldungen in der App
      anlegen und mit `filing_id` fortsetzen.
@@ -544,9 +562,10 @@ Nutzer löst sie aus. Zum Jahresende und im Januar/Februar:
   Voranmeldungen; fehlen Monate, fragt es nach einer belegten Summe, z. B. aus
   den Bescheiden. Umsatzsteuer-Jahreserklärung und EÜR hier vorbereiten,
   die übrigen in der App.
-- **Neues Jahr noch nicht angeboten:** Das gilt für Sondervorauszahlung, erste
-  Voranmeldung und Jahreserklärungen gleichermaßen. Bietet Fin3000 ein Jahr noch
-  nicht an, ist es noch nicht freigegeben; nicht umgehen, in der App nachsehen.
+- **Neues Jahr:** Voranmeldung, Zusammenfassende Meldung und
+  Dauerfristverlängerung laufen im neuen Jahr weiter. Jahreserklärungen brauchen
+  je Jahr ein eigenes freigegebenes Formular. Bietet Fin3000 ein Jahr oder den
+  Versand noch nicht an, den Grund nennen. Nicht umgehen, in der App nachsehen.
 - **Kleinunternehmer-Grenzen:** Fin3000 vergleicht die Umsätze mit den Grenzen
   oben und macht einen Vorschlag; der Nutzer bestätigt den Status in den
   Stammdaten oder klärt ihn mit dem Finanzamt.

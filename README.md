@@ -1,8 +1,8 @@
 # Fin3000.com für Claude
 
-**Fin3000.com – die AI-First-Buchhaltungslösung aus Deutschland.**
+**Buchhaltung selber machen lassen!**
 
-**Buchhaltung selber machen lassen.**
+**Fin3000 – die AI-First-Buchhaltungslösung aus Deutschland.**
 
 Für Selbstständige und Unternehmen jeder Größe.
 
