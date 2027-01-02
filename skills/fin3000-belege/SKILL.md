@@ -174,6 +174,7 @@ der Nutzer ausdrücklich darum bittet, und nenne vorher Datei und Firma.
 ## Persönliche Einkommensteuer
 
 Bei „Mach meine Einkommensteuer 2025“ zum Skill `fin3000-steuererklaerungen`
-wechseln. Mit `get_income_tax_return(contract_revision=2)` beginnen. Bekannte
+wechseln. Zuerst `get_context(workflow="recovery")` und dann den Stand mit
+`get_income_tax_return(contract_revision=2)` lesen. Bekannte
 Angaben und zugeordnete EÜR weiterverwenden. Private Kennungen bleiben in
 Fin3000. Technische Probleme getrennt von tatsächlichen Lücken behandeln.

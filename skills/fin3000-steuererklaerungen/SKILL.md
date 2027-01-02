@@ -315,7 +315,8 @@ Nur für den Kontoinhaber und seine Einzelveranlagung (`subject=self`,
 die Werkzeuge fehlende Rechte, den Link zur App nennen. Kein Ersatz über
 andere Werkzeuge.
 
-1. Bei „Mach meine Einkommensteuer 2025“ direkt
+1. Bei „Mach meine Einkommensteuer 2025“ zuerst die aktuellen Regeln mit
+   `get_context(workflow="recovery")` laden. Danach
    `get_income_tax_return(year=2025, contract_revision=2)` lesen. Einen
    vorhandenen Fall mit `case_id` und `revision` als `expected_revision`
    weiterführen. Unter `groups` sind `present` und `available` geklärt.

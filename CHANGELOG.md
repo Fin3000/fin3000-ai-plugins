@@ -10,6 +10,7 @@ Skills auf den Stand von Fin3000 v0.79.0 gebracht.
 
 - Der Steuer-Skill ordnet bei der Umsatzsteuer-Jahreserklärung ab 2026 Umsätze mit Differenzbesteuerung oder Reiseleistungen auf gemeinsamen Konten nach Auskunft des Nutzers zu (`collective_margin_scheme`).
 - EÜR, Umsatzsteuer-Jahreserklärung, Körperschaftsteuer und die Feststellung einer freiberuflichen GbR für 2026 lassen sich vorbereiten und prüfen. Der Skill erklärt, dass der Versand dafür noch nicht freigegeben ist.
+- Für die persönliche Einkommensteuer 2025 laden die Skills zuerst die Anleitung `recovery`, in der der Server seine Regeln seit v0.79.0 führt.
 - Voranmeldung, Zusammenfassende Meldung und Dauerfristverlängerung laufen im neuen Jahr weiter. Der Skill nennt die Sperre für noch laufende Zeiträume und fragt bei Bedarf nach dem früheren Beginn der Soll- oder Istversteuerung.
 - Plugin, Katalog und Anleitung verwenden die aktuellen Markentexte von Fin3000.com.
 
